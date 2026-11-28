@@ -108,7 +108,7 @@ export const AdvancedToolbar: React.FC = () => {
       )}
 
       {/* Main Execution Toolbar */}
-      <div className="bg-[#1F2937] border border-[#374151] rounded-xl p-3 shadow-sm flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-[#1F2937] border border-[#374151] rounded-xl p-3 shadow-sm flex flex-wrap items-center justify-between gap-3" data-tour="advanced-toolbar">
         {/* Left: Execution Controls (Steps, Autoplay, Reverse, Reset) */}
         <div className="flex flex-wrap items-center gap-2">
           {/* Step Back (Reverse Execution) */}

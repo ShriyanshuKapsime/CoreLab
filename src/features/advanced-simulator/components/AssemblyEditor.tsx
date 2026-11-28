@@ -302,7 +302,7 @@ export const AssemblyEditor: React.FC = () => {
 
   return (
     <>
-      <div className="flex flex-col h-full bg-[#1F2937] rounded-xl border border-[#374151] shadow-sm relative">
+      <div className="flex flex-col h-full bg-[#1F2937] rounded-xl border border-[#374151] shadow-sm relative" data-tour="assembly-editor">
         {/* Top Header Bar */}
         <div className="px-3.5 py-2.5 bg-[#1B2431] border-b border-[#374151] rounded-t-xl space-y-2">
           {/* Row 1: Title & Main Action Buttons */}
@@ -322,6 +322,7 @@ export const AssemblyEditor: React.FC = () => {
               {/* Assemble & Load Button */}
               <button
                 onClick={() => assembleCode()}
+                data-tour="assemble-button"
                 className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-lg shadow-sm transition-all cursor-pointer ${
                   isAssembled && assemblyErrors.length === 0
                     ? 'bg-slate-100 hover:bg-white text-slate-950'

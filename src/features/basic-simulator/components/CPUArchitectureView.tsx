@@ -61,6 +61,7 @@ export const CPUArchitectureView: React.FC<CPUArchitectureViewProps> = ({ custom
   const [isExpanded, setIsExpanded] = useState(false);
   const [isRotatedLandscape, setIsRotatedLandscape] = useState(false);
   const [inspectingComponent, setInspectingComponent] = useState<ComponentId | null>(null);
+  const [zoomLevel, setZoomLevel] = useState<number>(1);
 
   const handleComponentClick = (id: ComponentId) => {
     setSelectedComponent(id);
@@ -940,7 +941,7 @@ export const CPUArchitectureView: React.FC<CPUArchitectureViewProps> = ({ custom
 
   return (
     <>
-      <div className="bg-[#1F2937] border border-[#374151] rounded-xl p-3.5 shadow-md flex flex-col text-[#F9FAFB]">
+      <div className="bg-[#1F2937] border border-[#374151] rounded-xl p-3.5 shadow-md flex flex-col text-[#F9FAFB]" data-tour="cpu-datapath">
         {/* Top Status & Stage Bar */}
         <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#374151]">
           <div className="flex items-center gap-2.5 flex-wrap">
@@ -991,16 +992,52 @@ export const CPUArchitectureView: React.FC<CPUArchitectureViewProps> = ({ custom
           </div>
         </div>
 
-        {/* Primary Hardware SVG Schematic: 100% responsive */}
-        <div className="w-full pt-2 overflow-x-auto min-w-0 select-none pb-1 scrollbar-thin">
-          <div className="min-w-[580px] sm:min-w-0 w-full">
+        {/* Primary Hardware SVG Schematic: 100% responsive dedicated scrollable/zoomable area */}
+        <div 
+          className="w-full pt-2 overflow-x-auto min-w-0 select-none pb-1 scrollbar-thin rounded-lg touch-pan-x"
+          style={{ WebkitOverflowScrolling: 'touch' }}
+        >
+          <div 
+            style={{ minWidth: `${Math.round(580 * zoomLevel)}px` }}
+            className="sm:min-w-0 w-full transition-[min-width] duration-150"
+          >
             {renderDatapathSvg()}
           </div>
         </div>
-        <div className="sm:hidden flex items-center justify-between text-[10px] text-slate-400 font-mono pt-1 px-1">
-          <span>👆 Swipe to pan schematic</span>
-          <button onClick={() => setIsExpanded(true)} className="text-[#34D399] font-bold underline cursor-pointer">
-            Open Landscape Lab →
+
+        {/* Mobile Diagram Toolbar (Zoom + Landscape Lab) */}
+        <div className="sm:hidden flex items-center justify-between text-[10px] text-slate-400 font-mono pt-1.5 px-1 border-t border-[#374151]/50 mt-1">
+          <div className="flex items-center gap-1.5">
+            <span className="text-slate-500">Zoom:</span>
+            <button 
+              onClick={() => setZoomLevel(prev => Math.max(0.85, Number((prev - 0.2).toFixed(2))))} 
+              className="w-5 h-5 flex items-center justify-center rounded bg-[#263342] border border-[#3A4553] text-[#F9FAFB] active:bg-[#344252] cursor-pointer"
+              title="Zoom out schematic"
+            >
+              -
+            </button>
+            <span className="font-mono text-emerald-400 min-w-[34px] text-center">{Math.round(zoomLevel * 100)}%</span>
+            <button 
+              onClick={() => setZoomLevel(prev => Math.min(1.8, Number((prev + 0.2).toFixed(2))))} 
+              className="w-5 h-5 flex items-center justify-center rounded bg-[#263342] border border-[#3A4553] text-[#F9FAFB] active:bg-[#344252] cursor-pointer"
+              title="Zoom in schematic"
+            >
+              +
+            </button>
+            {zoomLevel !== 1 && (
+              <button 
+                onClick={() => setZoomLevel(1)} 
+                className="px-1 py-0.5 text-[9px] text-[#9CA3AF] hover:text-white underline cursor-pointer"
+              >
+                Reset
+              </button>
+            )}
+          </div>
+          <button 
+            onClick={() => setIsExpanded(true)} 
+            className="text-[#34D399] font-bold flex items-center gap-1 cursor-pointer hover:underline"
+          >
+            <span>Landscape Lab →</span>
           </button>
         </div>
       </div>

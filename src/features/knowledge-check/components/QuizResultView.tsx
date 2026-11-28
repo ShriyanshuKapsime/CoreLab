@@ -154,27 +154,29 @@ export const QuizResultView: React.FC = () => {
         </div>
 
         {/* Action Buttons Toolbar */}
-        <div className="mt-8 pt-6 border-t border-[#1F2937] flex flex-wrap items-center gap-3">
-          <button
-            onClick={retakeQuiz}
-            className="flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold bg-[#1E293B] hover:bg-[#334155] text-slate-200 border border-[#334155] transition-colors"
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-            <span>Retake This Assessment</span>
-          </button>
-
-          {missedCount > 0 && (
+        <div className="mt-8 pt-6 border-t border-[#1F2937] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 sm:gap-3">
+          <div className="flex flex-col xs:flex-row items-stretch sm:items-center gap-2">
             <button
-              onClick={retakeMissedQuestions}
-              className="flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold bg-amber-950/70 hover:bg-amber-900 text-amber-300 border border-amber-500/50 transition-colors"
+              onClick={retakeQuiz}
+              className="flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs font-bold bg-[#1E293B] hover:bg-[#334155] text-slate-200 border border-[#334155] transition-colors cursor-pointer"
             >
-              <span>Practice {missedCount} Missed Questions</span>
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>Retake This Assessment</span>
             </button>
-          )}
+
+            {missedCount > 0 && (
+              <button
+                onClick={retakeMissedQuestions}
+                className="flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs font-bold bg-amber-950/70 hover:bg-amber-900 text-amber-300 border border-amber-500/50 transition-colors cursor-pointer"
+              >
+                <span>Practice {missedCount} Missed Questions</span>
+              </button>
+            )}
+          </div>
 
           <button
             onClick={exitToHub}
-            className="ml-auto flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-all shadow-sm"
+            className="flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs font-bold bg-slate-100 hover:bg-white text-slate-950 transition-all shadow-sm cursor-pointer"
           >
             <span>Choose Another Assessment</span>
           </button>

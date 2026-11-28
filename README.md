@@ -18,12 +18,13 @@ CoreLab is an interactive 8-bit Computer Organisation and Architecture (COA) edu
 4. Instruction Set Architecture (ISA) Reference
 5. Micro-Operations and Clock Timing (T-States)
 6. Responsive Engineering & Smartphone Optimization
-7. Technology Stack
-8. Project Directory Structure
-9. Getting Started and Local Setup
-10. Testing and Verification
-11. Academic Curriculum Alignment
-12. License
+7. Contextual First-Time User Onboarding System
+8. Technology Stack
+9. Project Directory Structure
+10. Getting Started and Local Setup
+11. Testing and Verification
+12. Academic Curriculum Alignment
+13. License
 
 ---
 
@@ -262,7 +263,29 @@ Key Mobile Optimizations:
 
 ---
 
-## 7. Technology Stack
+## 7. Contextual First-Time User Onboarding System
+
+CoreLab includes an interactive, step-by-step onboarding engine designed to introduce first-time students and engineers to each workstation environment without cognitive overload.
+
+Key Capabilities:
+- Single Reusable Tour Engine: Built on Zustand with auto-recalculating SVG spotlight cutouts (`<mask />`), smooth backdrop dimming, and collision-aware tooltips.
+- Page-Specific Educational Guidance:
+  - Basic Simulator: Guided tour covering program presets, T-state stepping, datapath bus schematics, and execution state diffs.
+  - Advanced Simulator: Guided tour through assembly editing, bytecode disassembly, hardware execution controls, and register inspection.
+  - 5-Stage Pipeline Lab: Visual tour explaining clock pulses, structural/data hazards, forwarding multiplexers, and CPI analytics.
+  - Execution Trace: Guide covering step timelines, register history snapshots, ALU condition flags, and trace export.
+  - Learn Hub: Overview of the 6-module curriculum, 57 academic lessons, and 3D WebGL hardware explorer.
+  - Concept Academy: Lesson walkthrough covering theory tabs, interactive circuit demos, worked problems, and progress checkpoints.
+  - Component Explorer: Inspection guide for 360-degree WebGL chip orbit controls, IC specifications, and DIP pinout mapping.
+  - Knowledge Check Hub: Assessment walkthrough covering difficulty sprints, module-wise mastery presets, and diagnostic telemetry.
+- Dashboard Exemption: As designed, the central landing dashboard does not show an onboarding tour to preserve its clean workstation aesthetic.
+- First-Visit Automation & Replay: Automatically triggers on first visit using persistent `localStorage` records (`corelab_completed_tours_v1`). Users can restart any tour at any time via compact "Take a Tour" replay buttons on each page.
+- Mobile Adaptation: On mobile viewports, tooltips dynamically dock to the top or bottom half of the screen opposite the target element, ensuring spotlighted components remain visible.
+- Keyboard Accessible: Full keyboard navigation supporting `ArrowRight`/`Enter` (Next), `ArrowLeft` (Back), and `Escape` (Skip/Dismiss).
+
+---
+
+## 8. Technology Stack
 
 - Language: TypeScript 5.8
 - UI Framework: React 19
@@ -270,12 +293,12 @@ Key Mobile Optimizations:
 - Styling: Tailwind CSS 4 with custom dark metallic slate and emerald themes
 - 3D Graphics: Three.js (WebGL renderer, perspective cameras, directional lighting, procedural chip geometries)
 - Iconography: Lucide React
-- State Management: Zustand (Simulator store, Advanced simulator store, Assessment store, Learn curriculum store)
+- State Management: Zustand (Simulator store, Advanced simulator store, Assessment store, Learn curriculum store, Tour onboarding store)
 - Unit & Integration Testing: Vitest
 
 ---
 
-## 8. Project Directory Structure
+## 9. Project Directory Structure
 
 ```text
 LearnCPU/
@@ -362,12 +385,29 @@ LearnCPU/
 │   │   │   │   └── ComponentExplorerPage.tsx # 3D hardware unit catalog
 │   │   │   └── components/
 │   │   │       └── academy/InteractiveDemos/ # Interactive circuit demos
-│   │   └── knowledge-check/
-│   │       ├── KnowledgeCheckPage.tsx   # Assessment router view
-│   │       └── components/
-│   │           ├── KnowledgeCheckHub.tsx  # Exam configuration & analytics
-│   │           ├── QuizSessionView.tsx    # Active challenge session & timer
-│   │           └── QuizResultView.tsx     # Score breakdown & pedagogical review
+│   │   ├── knowledge-check/
+│   │   │   ├── KnowledgeCheckPage.tsx   # Assessment router view
+│   │   │   └── components/
+│   │   │       ├── KnowledgeCheckHub.tsx  # Exam configuration & analytics
+│   │   │       ├── QuizSessionView.tsx    # Active challenge session & timer
+│   │   │       └── QuizResultView.tsx     # Score breakdown & pedagogical review
+│   │   └── onboarding/
+│   │       ├── components/
+│   │       │   ├── TourSpotlight.tsx      # SVG mask spotlight cutout
+│   │       │   ├── TourTooltip.tsx        # Collision-aware responsive tooltip
+│   │       │   ├── TourCompletionModal.tsx# Completion modal & restart action
+│   │       │   ├── TourGuideOverlay.tsx   # Global portal overlay & keyboard shortcuts
+│   │       │   └── TourReplayButton.tsx   # Workstation replay button
+│   │       ├── data/
+│   │       │   └── tourConfigs.ts         # Page-specific tour step configurations
+│   │       ├── hooks/
+│   │       │   └── usePageTour.ts         # Automatic first-visit trigger hook
+│   │       ├── store/
+│   │       │   └── tourStore.ts           # Zustand tour state machine & persistence
+│   │       ├── tests/
+│   │       │   └── tourStore.test.ts      # Automated tour suite tests
+│   │       └── types/
+│   │           └── tour.types.ts          # Tour steps, placement, and state types
 │   └── store/
 │       ├── simulatorStore.ts            # Basic simulator Zustand state
 │       ├── advancedSimulatorStore.ts    # Advanced workstation Zustand state
@@ -377,7 +417,7 @@ LearnCPU/
 
 ---
 
-## 9. Getting Started and Local Setup
+## 10. Getting Started and Local Setup
 
 ### Prerequisites
 
@@ -425,9 +465,9 @@ npm run preview
 
 ---
 
-## 10. Testing and Verification
+## 11. Testing and Verification
 
-CoreLab includes a comprehensive test suite powered by Vitest, verifying the CPU execution engine, two-pass assembler, machine code generation, component inspector data, and curriculum structures.
+CoreLab includes a comprehensive test suite powered by Vitest, verifying the CPU execution engine, two-pass assembler, machine code generation, component inspector data, curriculum structures, and onboarding state machine.
 
 To execute all tests:
 
@@ -443,12 +483,13 @@ Current test suite coverage:
 - `src/cpu/tests/componentInspector.test.ts`: Hardware specifications and pinout assertions.
 - `src/features/learn/tests/learnCurriculum.test.ts`: Curriculum modules, lessons, and demo mappings.
 - `src/features/knowledge-check/tests/knowledgeCheck.test.ts`: Assessment questions, scoring, and analytics.
+- `src/features/onboarding/tests/tourStore.test.ts`: Onboarding tour configuration integrity, dashboard exclusion, state transitions, step advancement, and localStorage persistence.
 
-Result: 7 test files, 62 unit and integration tests passing with 0 failures.
+Result: 8 test files, 71 unit and integration tests passing with 0 failures.
 
 ---
 
-## 11. Academic Curriculum Alignment
+## 12. Academic Curriculum Alignment
 
 The curriculum, architecture, and terminology in CoreLab are aligned with recognized Computer Science and Electrical Engineering undergraduate standards:
 
@@ -459,6 +500,6 @@ The curriculum, architecture, and terminology in CoreLab are aligned with recogn
 
 ---
 
-## 12. License
+## 13. License
 
 This project is licensed under the MIT License. See the LICENSE file for details.

@@ -13,8 +13,10 @@ import {
 import { useAssessmentStore } from '../../../store/assessmentStore';
 import { TOPICS_METADATA, ASSESSMENT_QUESTIONS } from '../data/assessmentQuestions';
 import type { AssessmentTopic } from '../types/assessment.types';
+import { TourReplayButton, usePageTour } from '../../onboarding';
 
 export const KnowledgeCheckHub: React.FC = () => {
+  usePageTour('knowledge-check');
   const { startQuiz, history, resetAssessmentHistory } = useAssessmentStore();
   const [instantFeedbackDefault, setInstantFeedbackDefault] = useState(false);
 
@@ -73,9 +75,12 @@ export const KnowledgeCheckHub: React.FC = () => {
       {/* Hero Header */}
       <div className="bg-[#111827] border border-[#1F2937] rounded-2xl p-6 sm:p-8 shadow-md relative overflow-hidden">
         <div className="max-w-3xl relative z-10 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold">
-            <Target className="w-3.5 h-3.5 text-slate-400" />
-            <span>Interactive Assessment Centre</span>
+          <div className="flex items-center gap-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold">
+              <Target className="w-3.5 h-3.5 text-slate-400" />
+              <span>Interactive Assessment Centre</span>
+            </div>
+            <TourReplayButton tourId="knowledge-check" />
           </div>
 
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-100">
@@ -88,7 +93,7 @@ export const KnowledgeCheckHub: React.FC = () => {
             and diagnose memory and pipelining hazards.
           </p>
 
-          <div className="pt-2 flex flex-wrap items-center gap-4">
+          <div className="pt-2 flex flex-wrap items-center gap-4" data-tour="quiz-controls">
             <button
               onClick={() => startQuiz({ mode: 'comprehensive', questionCount: 18, instantFeedback: instantFeedbackDefault })}
               className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-white text-slate-950 font-bold text-xs sm:text-sm transition-all shadow-md cursor-pointer"
@@ -111,7 +116,7 @@ export const KnowledgeCheckHub: React.FC = () => {
       </div>
 
       {/* Progress & Analytics Bar */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+      <div data-tour="quiz-stats" className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
         <div className="bg-[#111827] border border-[#1F2937] rounded-xl p-4 shadow-sm">
           <div className="text-xs font-mono text-slate-400">Total Assessments</div>
           <div className="text-xl sm:text-2xl font-bold font-mono text-slate-100 mt-1">
@@ -155,7 +160,7 @@ export const KnowledgeCheckHub: React.FC = () => {
       </div>
 
       {/* SECTION 1: DIFFICULTY SPRINTS */}
-      <div className="space-y-3">
+      <div data-tour="quiz-presets" className="space-y-3">
         <div>
           <h2 className="text-base sm:text-lg font-bold text-slate-100">
             Difficulty Sprints

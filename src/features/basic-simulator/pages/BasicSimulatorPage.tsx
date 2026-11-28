@@ -4,8 +4,11 @@ import { ExecutionControls } from '../components/ExecutionControls';
 import { CPUArchitectureView } from '../components/CPUArchitectureView';
 import { EducationalExplanationPanel } from '../components/EducationalExplanationPanel';
 import { SupportingWorkbench } from '../components/SupportingWorkbench';
+import { usePageTour } from '../../onboarding';
 
 export const BasicSimulatorPage: React.FC = () => {
+  usePageTour('basic-simulator');
+
   return (
     <div className="space-y-3 pb-6">
       {/* 1. Compact Experiment Header & Live Stats */}

@@ -62,7 +62,7 @@ export const SupportingWorkbench: React.FC = () => {
   ];
 
   return (
-    <div className="bg-[#1F2937] border border-[#374151] rounded-xl shadow-md flex flex-col h-full min-h-[460px] lg:min-h-[580px] p-3.5 text-[#F9FAFB]">
+    <div className="bg-[#1F2937] border border-[#374151] rounded-xl shadow-md flex flex-col h-full min-h-[460px] lg:min-h-[580px] p-3.5 text-[#F9FAFB]" data-tour="registers-panel">
       {/* Tab Navigation Header */}
       <div className="flex items-center space-x-1 border-b border-[#374151] pb-2 mb-3 overflow-x-auto scrollbar-none pb-1.5">
         {tabs.map((tab) => {

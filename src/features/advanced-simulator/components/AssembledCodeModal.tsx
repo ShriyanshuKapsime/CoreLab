@@ -41,34 +41,44 @@ export const AssembledCodeModal: React.FC<AssembledCodeModalProps> = ({ instruct
 
       <div className="relative w-full max-w-5xl max-h-[88vh] bg-[#1F2937] border border-[#374151] rounded-2xl shadow-2xl flex flex-col overflow-hidden text-[#F9FAFB] z-10">
         {/* Header */}
-        <div className="flex flex-wrap items-center justify-between px-5 py-3.5 bg-[#1B2431] border-b border-[#374151] gap-3">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-slate-800 text-slate-200 flex items-center justify-center border border-slate-700 shadow-sm shrink-0">
-              <Binary className="w-4 h-4" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h3 className="font-bold text-sm tracking-wide text-[#F9FAFB] uppercase">
-                  Assembled Machine Code Representation
-                </h3>
-                <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 whitespace-nowrap">
-                  {instructions.length} Instructions • {totalBytes} ROM Bytes
-                </span>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between px-3.5 sm:px-5 py-3 sm:py-3.5 bg-[#1B2431] border-b border-[#374151] gap-2.5 sm:gap-3">
+          <div className="flex items-center justify-between w-full sm:w-auto">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-slate-800 text-slate-200 flex items-center justify-center border border-slate-700 shadow-sm shrink-0">
+                <Binary className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </div>
-              <p className="text-[11px] text-[#9CA3AF]">
-                Binary opcode mapping, instruction addresses &amp; machine bytecode in Harvard Program ROM
-              </p>
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <h3 className="font-bold text-xs sm:text-sm tracking-wide text-[#F9FAFB] uppercase truncate">
+                    Assembled Machine Code
+                  </h3>
+                  <span className="text-[10px] font-mono px-2 py-0.2 rounded-full bg-slate-800 text-slate-300 border border-slate-700 whitespace-nowrap">
+                    {instructions.length} Insts • {totalBytes}B
+                  </span>
+                </div>
+                <p className="text-[10px] sm:text-[11px] text-[#9CA3AF] truncate hidden xs:block">
+                  Harvard Program ROM Machine Bytecode
+                </p>
+              </div>
             </div>
+
+            {/* Mobile Close Button */}
+            <button
+              onClick={onClose}
+              className="sm:hidden p-1.5 text-[#9CA3AF] hover:text-[#F9FAFB] hover:bg-[#263342] rounded-lg transition-colors cursor-pointer shrink-0"
+            >
+              <X className="w-4 h-4" />
+            </button>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto">
             {/* Format Toggle */}
             <div className="flex items-center bg-[#263342] p-0.5 rounded-lg border border-[#3A4553]">
               {(['BOTH', 'HEX', 'BIN'] as const).map((fmt) => (
                 <button
                   key={fmt}
                   onClick={() => setDisplayFormat(fmt)}
-                  className={`px-2.5 py-1 rounded text-[10px] font-bold transition-colors cursor-pointer ${
+                  className={`px-2 sm:px-2.5 py-1 rounded text-[10px] font-bold transition-colors cursor-pointer ${
                     displayFormat === fmt
                       ? 'bg-slate-700 text-white shadow-sm'
                       : 'text-[#9CA3AF] hover:text-[#F9FAFB]'
@@ -82,17 +92,17 @@ export const AssembledCodeModal: React.FC<AssembledCodeModalProps> = ({ instruct
             {/* Copy Hex */}
             <button
               onClick={handleCopy}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#263342] hover:bg-[#324154] text-[#CBD5E1] border border-[#3A4553] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#263342] hover:bg-[#324154] text-[#CBD5E1] border border-[#3A4553] transition-colors cursor-pointer"
               title="Copy Raw Hex Bytecode"
             >
               {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copied ? 'Copied!' : 'Copy Hex'}</span>
             </button>
 
-            {/* Close */}
+            {/* Desktop Close */}
             <button
               onClick={onClose}
-              className="p-1.5 text-[#9CA3AF] hover:text-[#F9FAFB] hover:bg-[#263342] rounded-lg transition-colors cursor-pointer"
+              className="hidden sm:inline-flex p-1.5 text-[#9CA3AF] hover:text-[#F9FAFB] hover:bg-[#263342] rounded-lg transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>

@@ -17,6 +17,7 @@ import {
 import { EXPERIMENTS } from '../../../data/experiments';
 import type { Experiment } from '../../../data/experiments';
 import { useSimulatorStore } from '../../../store/simulatorStore';
+import { TourReplayButton } from '../../onboarding';
 
 export const SimulatorHeader: React.FC = () => {
   const { 
@@ -151,89 +152,96 @@ export const SimulatorHeader: React.FC = () => {
 
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         {/* Left: Breadcrumbs + Program Selector + Machine State */}
-        <div className="flex items-center justify-between sm:justify-end flex-wrap gap-2 w-full lg:w-auto">
+        <div className="flex items-center justify-between sm:justify-start flex-wrap gap-2 w-full lg:w-auto">
           <button
             onClick={() => navigateTo('dashboard')}
             className="text-xs text-[#9CA3AF] hover:text-[#F9FAFB] flex items-center gap-1 font-semibold transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Dashboard</span>
+            <span className="hidden xs:inline">Dashboard</span>
           </button>
 
           <span className="text-[#4B5563]">/</span>
 
           {/* Program Selector Button & Menu */}
-          <div className="relative inline-block text-left">
+          <div className="relative inline-block text-left" data-tour="program-selector">
             <button
               onClick={() => setDropdownOpen(!dropdownOpen)}
-              className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#263342] hover:bg-[#324050] text-[#F9FAFB] text-xs font-semibold rounded-lg transition-colors border border-[#3A4553] cursor-pointer shadow-xs"
+              className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 bg-[#263342] hover:bg-[#324050] text-[#F9FAFB] text-xs font-semibold rounded-lg transition-colors border border-[#3A4553] cursor-pointer shadow-xs max-w-[160px] xs:max-w-none truncate"
             >
-              <span className="text-[#34D399] flex items-center">
+              <span className="text-[#34D399] flex items-center shrink-0">
                 {selectedExperiment && renderProgramIcon(selectedExperiment, "w-3.5 h-3.5")}
               </span>
-              <span>{selectedExperiment?.title || 'Choose a Program'}</span>
-              <ChevronDown className="w-3.5 h-3.5 text-[#9CA3AF]" />
+              <span className="truncate">{selectedExperiment?.title || 'Choose a Program'}</span>
+              <ChevronDown className="w-3.5 h-3.5 text-[#9CA3AF] shrink-0" />
             </button>
 
             {dropdownOpen && (
-              <div className="origin-top-left absolute left-0 mt-2 w-72 rounded-2xl shadow-2xl bg-[#1F2937] border border-[#374151] ring-1 ring-black/50 z-50 p-2 space-y-1">
-                <div className="px-3 py-2 text-xs font-bold text-[#F9FAFB] flex items-center gap-2 border-b border-[#374151]/60 mb-1">
-                  <span>Choose a Predefined Program</span>
-                </div>
+              <>
+                <div 
+                  className="fixed inset-0 z-40" 
+                  onClick={() => setDropdownOpen(false)} 
+                />
+                <div className="origin-top-left absolute left-0 mt-2 w-72 max-w-[calc(100vw-32px)] rounded-2xl shadow-2xl bg-[#1F2937] border border-[#374151] ring-1 ring-black/50 z-50 p-2 space-y-1">
+                  <div className="px-3 py-2 text-xs font-bold text-[#F9FAFB] flex items-center gap-2 border-b border-[#374151]/60 mb-1">
+                    <span>Choose a Predefined Program</span>
+                  </div>
 
-                {EXPERIMENTS.map((exp) => {
-                  const isSelected = selectedExperiment?.id === exp.id;
-                  return (
-                    <button
-                      key={exp.id}
-                      onClick={() => {
-                        selectExperiment(exp);
-                        setDropdownOpen(false);
-                      }}
-                      className={`w-full text-left px-3 py-2 rounded-xl text-xs flex items-center gap-2.5 transition-all cursor-pointer ${
-                        isSelected
-                          ? 'bg-[#064E3B] text-[#34D399] font-medium border border-emerald-500/30'
-                          : 'text-[#9CA3AF] hover:text-[#F9FAFB] hover:bg-[#2A3441]'
-                      }`}
-                    >
-                      <span className={isSelected ? 'text-[#34D399]' : 'text-[#6B7280]'}>
-                        {renderProgramIcon(exp, "w-4 h-4")}
-                      </span>
-                      <span className="font-medium text-xs flex-1">{exp.title}</span>
-                    </button>
-                  );
-                })}
-              </div>
+                  {EXPERIMENTS.map((exp) => {
+                    const isSelected = selectedExperiment?.id === exp.id;
+                    return (
+                      <button
+                        key={exp.id}
+                        onClick={() => {
+                          selectExperiment(exp);
+                          setDropdownOpen(false);
+                        }}
+                        className={`w-full text-left px-3 py-2 rounded-xl text-xs flex items-center gap-2.5 transition-all cursor-pointer ${
+                          isSelected
+                            ? 'bg-[#064E3B] text-[#34D399] font-medium border border-emerald-500/30'
+                            : 'text-[#9CA3AF] hover:text-[#F9FAFB] hover:bg-[#2A3441]'
+                        }`}
+                      >
+                        <span className={isSelected ? 'text-[#34D399]' : 'text-[#6B7280]'}>
+                          {renderProgramIcon(exp, "w-4 h-4")}
+                        </span>
+                        <span className="font-medium text-xs flex-1">{exp.title}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </>
             )}
           </div>
 
           {getStatusBadge()}
+          <TourReplayButton tourId="basic-simulator" />
         </div>
 
         {/* Center/Right: Current Instruction + Hardware Telemetry Metrics */}
-        <div className="flex items-center flex-wrap gap-2.5">
+        <div className="flex items-center justify-between sm:justify-end flex-wrap gap-2 w-full lg:w-auto">
           {/* Active Instruction Bar */}
-          <div className="inline-flex items-center gap-2 bg-[#18202F] px-3 py-1 rounded-lg border border-[#374151] text-xs">
-            <Code className="w-3.5 h-3.5 text-[#38BDF8]" />
+          <div className="inline-flex items-center gap-1.5 sm:gap-2 bg-[#18202F] px-2.5 sm:px-3 py-1 rounded-lg border border-[#374151] text-xs max-w-[55%] xs:max-w-none truncate">
+            <Code className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" />
             <span className="text-[#9CA3AF] font-medium text-[11px] hidden xs:inline">Inst:</span>
-            <span className="font-mono font-bold text-[#F9FAFB]">
+            <span className="font-mono font-bold text-[#F9FAFB] truncate">
               {activeCodeDisplay}
             </span>
           </div>
 
           {/* Metrics Pill */}
-          <div className="flex items-center gap-3 shrink-0 text-xs text-[#D1D5DB] bg-[#111827] px-3 py-1 rounded-lg border border-[#374151]">
-            <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0 text-xs text-[#D1D5DB] bg-[#111827] px-2.5 sm:px-3 py-1 rounded-lg border border-[#374151]">
+            <div className="flex items-center gap-1">
               <span className="text-[10px] uppercase text-[#6B7280] font-medium">C:</span>
               <span className="font-mono font-bold text-[#F9FAFB] text-xs">{displaySnapshot.cycleCount}</span>
             </div>
             <div className="w-px h-3.5 bg-[#374151]" />
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1">
               <span className="text-[10px] uppercase text-[#6B7280] font-medium">I:</span>
               <span className="font-mono font-bold text-[#F9FAFB] text-xs">{displaySnapshot.instructionCount}</span>
             </div>
             <div className="w-px h-3.5 bg-[#374151]" />
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1">
               <span className="text-[10px] uppercase text-[#6B7280] font-medium">PC:</span>
               <span className="font-mono font-bold text-[#34D399] text-xs">
                 0x{displaySnapshot.registers.PC.toString(16).padStart(2, '0').toUpperCase()}

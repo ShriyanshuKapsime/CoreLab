@@ -56,7 +56,7 @@ export const ExecutionControls: React.FC = () => {
       {/* Row 1 on mobile: Mode Segmented Pill + Speed Pill (Desktop left aligned) */}
       <div className="flex items-center justify-between sm:justify-start gap-2 w-full sm:w-auto order-1">
         {/* Mode Selector Segmented Pill */}
-        <div className="inline-flex rounded-lg bg-[#111827] p-0.5 border border-[#374151] text-xs">
+        <div className="inline-flex rounded-lg bg-[#111827] p-0.5 border border-[#374151] text-xs" data-tour="execution-mode">
           <button
             onClick={() => setExecutionMode('instruction')}
             title="Step by full instruction cycles"
@@ -104,13 +104,13 @@ export const ExecutionControls: React.FC = () => {
       </div>
 
       {/* Row 2 on mobile: Execution Step, Autoplay, Prev, Reset Actions */}
-      <div className="flex items-center justify-between sm:justify-start gap-1.5 sm:gap-2.5 w-full sm:w-auto order-2 sm:order-1">
+      <div className="flex items-center justify-between sm:justify-start gap-1.5 sm:gap-2.5 w-full sm:w-auto order-2 sm:order-1" data-tour="execution-controls">
         {/* Previous Step (Undo) */}
         <button
           onClick={handleStepBackward}
           disabled={!canStepBack}
           title="Step back to previous CPU state"
-          className={`inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all ${
+          className={`inline-flex items-center justify-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all ${
             canStepBack
               ? 'bg-[#2A3441] hover:bg-[#344252] text-[#F9FAFB] border-[#3A4553] shadow-xs cursor-pointer'
               : 'bg-[#18202F] text-[#4B5563] border-[#374151] cursor-not-allowed opacity-50'
@@ -137,14 +137,14 @@ export const ExecutionControls: React.FC = () => {
         >
           {executionMode === 'micro' ? (
             <>
-              <Cpu className={`w-3.5 h-3.5 ${clockPulse ? 'text-[#34D399] scale-110' : 'text-emerald-400'}`} />
-              <span>Step T-State {currentMicro ? `(${currentMicro.tState})` : ''}</span>
-              <ChevronRight className="w-3.5 h-3.5" />
+              <Cpu className={`w-3.5 h-3.5 shrink-0 ${clockPulse ? 'text-[#34D399] scale-110' : 'text-emerald-400'}`} />
+              <span className="truncate">Step {currentMicro ? `${currentMicro.tState}` : 'T-State'}</span>
+              <ChevronRight className="w-3.5 h-3.5 shrink-0" />
             </>
           ) : (
             <>
-              <span>Step Instruction</span>
-              <ChevronRight className="w-3.5 h-3.5" />
+              <span className="truncate">Step Instruction</span>
+              <ChevronRight className="w-3.5 h-3.5 shrink-0" />
             </>
           )}
         </button>
@@ -154,7 +154,7 @@ export const ExecutionControls: React.FC = () => {
           onClick={toggleAutoplay}
           disabled={isHalted && !isPlaying}
           title={isPlaying ? 'Pause simulation' : 'Autoplay continuous execution'}
-          className={`inline-flex items-center gap-1 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
+          className={`inline-flex items-center justify-center gap-1 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
             isPlaying
               ? 'bg-[#78350F] hover:bg-amber-900 text-[#FDE68A] border-amber-500/50 shadow-xs ring-1 ring-amber-500/30'
               : isHalted
@@ -164,13 +164,13 @@ export const ExecutionControls: React.FC = () => {
         >
           {isPlaying ? (
             <>
-              <Pause className="w-3.5 h-3.5 fill-current" />
-              <span>Pause</span>
+              <Pause className="w-3.5 h-3.5 fill-current shrink-0" />
+              <span className="hidden xs:inline">Pause</span>
             </>
           ) : (
             <>
-              <Play className="w-3.5 h-3.5 fill-current" />
-              <span>Autoplay</span>
+              <Play className="w-3.5 h-3.5 fill-current shrink-0" />
+              <span className="hidden xs:inline">Autoplay</span>
             </>
           )}
         </button>
@@ -179,10 +179,10 @@ export const ExecutionControls: React.FC = () => {
         <button
           onClick={resetSimulation}
           title="Reset CPU to initial program state"
-          className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#2A3441] hover:bg-[#344252] text-[#D1D5DB] hover:text-[#F9FAFB] border border-[#3A4553] shadow-xs transition-all cursor-pointer"
+          className="inline-flex items-center justify-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#2A3441] hover:bg-[#344252] text-[#D1D5DB] hover:text-[#F9FAFB] border border-[#3A4553] shadow-xs transition-all cursor-pointer"
         >
-          <RotateCcw className="w-3.5 h-3.5 text-[#9CA3AF]" />
-          <span>Reset</span>
+          <RotateCcw className="w-3.5 h-3.5 text-[#9CA3AF] shrink-0" />
+          <span className="hidden xs:inline">Reset</span>
         </button>
       </div>
 

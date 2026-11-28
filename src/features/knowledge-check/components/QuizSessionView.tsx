@@ -249,23 +249,47 @@ export const QuizSessionView: React.FC = () => {
       </div>
 
       {/* Navigation Matrix & Action Controls */}
-      <div className="bg-[#111827] border border-[#1F2937] rounded-xl p-4 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
-        {/* Previous Button */}
-        <button
-          onClick={previousQuestion}
-          disabled={currentIndex === 0}
-          className={`flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold border transition-all ${
-            currentIndex === 0
-              ? 'opacity-40 cursor-not-allowed bg-[#18202F] text-slate-500 border-transparent'
-              : 'bg-[#1E293B] hover:bg-[#334155] text-slate-200 border-[#334155]'
-          }`}
-        >
-          <ChevronLeft className="w-4 h-4" />
-          <span>Previous</span>
-        </button>
+      <div className="bg-[#111827] border border-[#1F2937] rounded-xl p-3.5 sm:p-4 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
+        {/* Mobile: Row 1 has Prev and Next/Submit */}
+        <div className="flex items-center justify-between w-full sm:w-auto order-1">
+          {/* Previous Button */}
+          <button
+            onClick={previousQuestion}
+            disabled={currentIndex === 0}
+            className={`flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-lg text-xs font-semibold border transition-all ${
+              currentIndex === 0
+                ? 'opacity-40 cursor-not-allowed bg-[#18202F] text-slate-500 border-transparent'
+                : 'bg-[#1E293B] hover:bg-[#334155] text-slate-200 border-[#334155] cursor-pointer'
+            }`}
+          >
+            <ChevronLeft className="w-4 h-4" />
+            <span>Previous</span>
+          </button>
+
+          {/* Next / Submit on mobile */}
+          <div className="sm:hidden">
+            {currentIndex < totalCount - 1 ? (
+              <button
+                onClick={nextQuestion}
+                className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-[#1E293B] hover:bg-[#334155] text-slate-200 border border-[#334155] transition-all cursor-pointer"
+              >
+                <span>Next</span>
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            ) : (
+              <button
+                onClick={submitQuiz}
+                className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-md shadow-emerald-950/50 transition-all cursor-pointer"
+              >
+                <CheckCircle2 className="w-4 h-4" />
+                <span>Submit</span>
+              </button>
+            )}
+          </div>
+        </div>
 
         {/* Question Matrix Jump Grid */}
-        <div className="flex items-center gap-1.5 flex-wrap justify-center max-w-md">
+        <div className="flex items-center gap-1.5 flex-wrap justify-center max-w-md order-2">
           {questions.map((q, idx) => {
             const answered = userAnswers[q.id] !== undefined;
             const flagged = !!flaggedQuestionIds[q.id];
@@ -295,24 +319,26 @@ export const QuizSessionView: React.FC = () => {
           })}
         </div>
 
-        {/* Next / Submit Button */}
-        {currentIndex < totalCount - 1 ? (
-          <button
-            onClick={nextQuestion}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-[#1E293B] hover:bg-[#334155] text-slate-200 border border-[#334155] transition-all cursor-pointer"
-          >
-            <span>Next</span>
-            <ChevronRight className="w-4 h-4" />
-          </button>
-        ) : (
-          <button
-            onClick={submitQuiz}
-            className="flex items-center gap-2 px-5 py-2 rounded-lg text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-md shadow-emerald-950/50 transition-all cursor-pointer"
-          >
-            <CheckCircle2 className="w-4 h-4" />
-            <span>Submit Assessment</span>
-          </button>
-        )}
+        {/* Desktop Next / Submit Button */}
+        <div className="hidden sm:block order-3">
+          {currentIndex < totalCount - 1 ? (
+            <button
+              onClick={nextQuestion}
+              className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-[#1E293B] hover:bg-[#334155] text-slate-200 border border-[#334155] transition-all cursor-pointer"
+            >
+              <span>Next</span>
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          ) : (
+            <button
+              onClick={submitQuiz}
+              className="flex items-center gap-2 px-5 py-2 rounded-lg text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-md shadow-emerald-950/50 transition-all cursor-pointer"
+            >
+              <CheckCircle2 className="w-4 h-4" />
+              <span>Submit Assessment</span>
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );

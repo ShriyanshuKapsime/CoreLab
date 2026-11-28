@@ -208,38 +208,38 @@ export const Component3DInspectorModal: React.FC<Component3DInspectorModalProps>
 
       <div className="relative w-full max-w-5xl max-h-[94vh] bg-[#1F2937] border border-[#374151] rounded-2xl shadow-2xl flex flex-col overflow-hidden text-[#F9FAFB] z-10">
         {/* Top Header */}
-        <div className="flex flex-wrap items-center justify-between px-5 py-3.5 bg-[#18202C] border-b border-[#374151] gap-3">
-          <div className="flex items-center gap-3">
-            <div className={`w-9 h-9 rounded-xl flex items-center justify-center border shadow-sm ${
+        <div className="flex items-center justify-between px-3.5 sm:px-5 py-3 sm:py-3.5 bg-[#18202C] border-b border-[#374151] gap-2.5 sm:gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <div className={`w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center border shadow-sm shrink-0 ${
               isSimActive
                 ? 'bg-[#064E3B] text-[#34D399] border-emerald-500/50'
                 : 'bg-[#263342] text-[#38BDF8] border-[#3A4553]'
             }`}>
-              <Cpu className="w-5 h-5" />
+              <Cpu className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h2 className="font-bold text-base tracking-wide text-[#F9FAFB]">
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                <h2 className="font-bold text-sm sm:text-base tracking-wide text-[#F9FAFB] truncate">
                   {details.fullName} ({details.name})
                 </h2>
-                <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full border font-bold uppercase ${
+                <span className={`text-[9px] sm:text-[10px] font-mono px-2 py-0.2 sm:py-0.5 rounded-full border font-bold uppercase shrink-0 ${
                   isSimActive
                     ? 'bg-[#064E3B] text-[#34D399] border-emerald-500/50 animate-pulse'
                     : 'bg-[#263342] text-[#9CA3AF] border-[#3A4553]'
                 }`}>
-                  {isSimActive ? 'ACTIVE IN CYCLE' : 'STANDBY'}
+                  {isSimActive ? 'ACTIVE' : 'STANDBY'}
                 </span>
               </div>
-              <p className="text-xs text-[#9CA3AF] font-mono">
+              <p className="text-[10px] sm:text-xs text-[#9CA3AF] font-mono truncate">
                 {specs.icModel} • {specs.nature}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 shrink-0">
             <button
               onClick={onClose}
-              className="p-1.5 text-[#9CA3AF] hover:text-[#F9FAFB] hover:bg-[#263342] rounded-lg transition-colors cursor-pointer"
+              className="p-2 text-[#9CA3AF] hover:text-[#F9FAFB] hover:bg-[#263342] rounded-lg transition-colors cursor-pointer min-w-[36px] min-h-[36px] flex items-center justify-center"
               title="Close (Esc)"
             >
               <X className="w-5 h-5" />
@@ -248,7 +248,7 @@ export const Component3DInspectorModal: React.FC<Component3DInspectorModalProps>
         </div>
 
         {/* 5-Tab Navigation Bar */}
-        <div className="flex items-center gap-1 px-4 py-2 bg-[#141B26] border-b border-[#2D3748] overflow-x-auto select-none">
+        <div className="flex items-center gap-1 px-3 sm:px-4 py-2 bg-[#141B26] border-b border-[#2D3748] overflow-x-auto select-none scrollbar-none">
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
             return (

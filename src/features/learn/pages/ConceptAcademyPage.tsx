@@ -13,8 +13,10 @@ import { LessonTheoryView } from '../components/academy/LessonTheoryView';
 import { LessonWorkedExamples } from '../components/academy/LessonWorkedExamples';
 import { LessonSummaryView } from '../components/academy/LessonSummaryView';
 import { LessonQuizView } from '../components/academy/LessonQuizView';
+import { TourReplayButton, usePageTour } from '../../onboarding';
 
 export const ConceptAcademyPage: React.FC = () => {
+  usePageTour('concept-academy');
   const {
     currentModuleId,
     currentLessonId,
@@ -85,6 +87,7 @@ export const ConceptAcademyPage: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-2">
+            <TourReplayButton tourId="concept-academy" label="Lesson Tour" />
             {/* Mobile Sidebar Toggle */}
             <button
               onClick={() => setSidebarOpenMobile(!sidebarOpenMobile)}
@@ -98,9 +101,18 @@ export const ConceptAcademyPage: React.FC = () => {
 
       {/* Main Layout Container */}
       <div className="max-w-7xl mx-auto w-full flex-1 flex">
+        {/* Mobile Backdrop Overlay */}
+        {sidebarOpenMobile && (
+          <div
+            className="fixed inset-0 bg-black/70 backdrop-blur-xs z-25 lg:hidden animate-in fade-in duration-150"
+            onClick={() => setSidebarOpenMobile(false)}
+          />
+        )}
+
         {/* Left Curriculum Sidebar */}
         <aside
-          className={`fixed lg:sticky top-[45px] lg:top-[45px] left-0 z-10 w-80 lg:w-80 h-[calc(100vh-45px)] bg-[#0B0F19] border-r border-[#1F2937] flex flex-col shrink-0 transition-transform duration-200 ${
+          data-tour="academy-sidebar-nav"
+          className={`fixed lg:sticky top-[45px] lg:top-[45px] left-0 z-30 w-80 max-w-[85vw] h-[calc(100vh-45px)] bg-[#0B0F19] border-r border-[#1F2937] flex flex-col shrink-0 transition-transform duration-200 ${
             sidebarOpenMobile ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
           }`}
         >
@@ -211,13 +223,13 @@ export const ConceptAcademyPage: React.FC = () => {
         </aside>
 
         {/* Lesson Content Area */}
-        <main className="flex-1 p-4 sm:p-8 max-w-4xl mx-auto overflow-y-auto">
+        <main className="flex-1 p-4 sm:p-8 max-w-4xl mx-auto overflow-y-auto" data-tour="lesson-content-area">
           {/* Header */}
           <LessonHeader module={currentModule} lesson={currentLesson} />
 
-          {/* Section Navigation Tabs */}
-          <div className="flex items-center justify-between border-b border-[#1F2937] mb-6 pb-2">
-            <div className="flex items-center gap-1.5 sm:gap-2">
+          {/* Section Navigation Tabs (Scrollable on small mobile) */}
+          <div className="flex items-center justify-between border-b border-[#1F2937] mb-6 pb-2 overflow-x-auto scrollbar-none gap-2" data-tour="lesson-tabs">
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               <button
                 onClick={() => setActiveTab('theory')}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
@@ -354,24 +366,24 @@ export const ConceptAcademyPage: React.FC = () => {
           )}
 
           {/* Bottom Navigation Bar */}
-          <div className="border-t border-[#1F2937] pt-6 mt-8 flex flex-wrap items-center justify-between gap-3">
+          <div className="border-t border-[#1F2937] pt-5 sm:pt-6 mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 sm:gap-3" data-tour="lesson-bottom-nav">
             {/* Prev Button */}
             {prev ? (
               <button
                 onClick={() => handleSelectLesson(prev.moduleId, prev.lessonId)}
-                className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#161F2E] hover:bg-[#1E293B] text-slate-200 text-xs font-semibold border border-[#334155] transition-colors"
+                className="flex items-center justify-center gap-2 px-4 py-2.5 sm:py-2 rounded-lg bg-[#161F2E] hover:bg-[#1E293B] text-slate-200 text-xs font-semibold border border-[#334155] transition-colors cursor-pointer"
               >
                 <span>← Previous</span>
                 <span className="text-slate-400 hidden sm:inline">({prev.title})</span>
               </button>
             ) : (
-              <div />
+              <div className="hidden sm:block" />
             )}
 
             {/* Toggle Complete */}
             <button
               onClick={() => toggleLessonCompleted(currentLesson.id)}
-              className="px-4 py-2 rounded-lg text-xs font-bold bg-[#1E293B] hover:bg-[#334155] text-slate-200 border border-[#475569] transition-colors"
+              className="px-4 py-2.5 sm:py-2 rounded-lg text-xs font-bold bg-[#1E293B] hover:bg-[#334155] text-slate-200 border border-[#475569] transition-colors cursor-pointer text-center"
             >
               {isLessonDone(currentLesson.id) ? 'Mark as Incomplete' : 'Mark Lesson Completed'}
             </button>
@@ -380,7 +392,7 @@ export const ConceptAcademyPage: React.FC = () => {
             {next ? (
               <button
                 onClick={() => handleSelectLesson(next.moduleId, next.lessonId)}
-                className="flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition-all shadow-md shadow-emerald-950/60 cursor-pointer"
+                className="flex items-center justify-center gap-2 px-4 py-2.5 sm:py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition-all shadow-md shadow-emerald-950/60 cursor-pointer"
               >
                 <span>Next Lesson →</span>
                 <span className="opacity-80 hidden sm:inline">({next.title})</span>
@@ -388,7 +400,7 @@ export const ConceptAcademyPage: React.FC = () => {
             ) : (
               <button
                 onClick={() => setActiveArea('landing')}
-                className="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition-colors cursor-pointer shadow-md shadow-emerald-950/60"
+                className="px-4 py-2.5 sm:py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition-colors cursor-pointer shadow-md shadow-emerald-950/60 text-center"
               >
                 Complete Course &amp; Return to Hub
               </button>

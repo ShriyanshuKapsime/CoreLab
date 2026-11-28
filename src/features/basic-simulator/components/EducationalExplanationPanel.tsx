@@ -23,7 +23,7 @@ export const EducationalExplanationPanel: React.FC<EducationalExplanationPanelPr
   const controlSignals = currentMicro?.controlSignals || explanation?.controlSignals || [];
 
   return (
-    <div className="bg-[#1F2937] border border-[#374151] rounded-xl p-4 shadow-md flex flex-col space-y-3.5 text-[#F9FAFB]">
+    <div className="bg-[#1F2937] border border-[#374151] rounded-xl p-4 shadow-md flex flex-col space-y-3.5 text-[#F9FAFB]" data-tour="execution-explainer">
       {/* Top Banner: Stage & Current Instruction */}
       <div className="flex flex-wrap items-center justify-between gap-2.5 pb-2.5 border-b border-[#374151]">
         <div className="flex items-center gap-2">
@@ -90,10 +90,10 @@ export const EducationalExplanationPanel: React.FC<EducationalExplanationPanelPr
                     key={idx}
                     className="font-mono text-[11px] bg-[#0E131F] text-slate-200 px-2.5 py-1 rounded-md border border-slate-800 flex items-center gap-2"
                   >
-                    <span className="text-slate-500 text-[10px] select-none font-bold">
+                    <span className="text-slate-500 text-[10px] select-none font-bold shrink-0">
                       {(idx + 1).toString().padStart(2, '0')}
                     </span>
-                    <span className="truncate">{op}</span>
+                    <span className="break-all leading-tight">{op}</span>
                   </div>
                 ))}
               </div>

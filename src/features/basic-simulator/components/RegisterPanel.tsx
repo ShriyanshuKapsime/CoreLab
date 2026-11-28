@@ -101,7 +101,7 @@ export const RegisterPanel: React.FC = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 overflow-y-auto max-h-[460px] pr-1">
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 overflow-y-auto max-h-[460px] pr-1">
         {registerList.map((reg) => {
           const val = registers[reg.name];
           const isChanged = changedRegisters.has(reg.name);

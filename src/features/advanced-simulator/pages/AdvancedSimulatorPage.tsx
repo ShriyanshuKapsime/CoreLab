@@ -19,8 +19,10 @@ import { AdvancedMemoryInspector } from '../components/AdvancedMemoryInspector';
 import { AdvancedDebuggerPanel } from '../components/AdvancedDebuggerPanel';
 import { ExecutionTracePanel } from '../components/ExecutionTracePanel';
 import { PipelineLaboratory } from '../components/PipelineLaboratory';
+import { TourReplayButton, usePageTour } from '../../onboarding';
 
 export const AdvancedSimulatorPage: React.FC = () => {
+  usePageTour('advanced-simulator');
   const { navigateTo } = useSimulatorStore();
   const advancedStore = useAdvancedSimulatorStore();
 
@@ -103,10 +105,11 @@ export const AdvancedSimulatorPage: React.FC = () => {
               Harvard 8-Bit
             </span>
           </div>
+          <TourReplayButton tourId="advanced-simulator" />
         </div>
 
         {/* Major View Tabs Switcher */}
-        <div className="flex items-center bg-[#18202C] p-1 rounded-xl border border-[#374151] overflow-x-auto max-w-full scrollbar-none">
+        <div className="flex items-center bg-[#18202C] p-1 rounded-xl border border-[#374151] overflow-x-auto max-w-full scrollbar-none" data-tour="advanced-tabs">
           {mainTabs.map((tab) => {
             const isActive = mainTab === tab.id;
             return (
@@ -135,20 +138,20 @@ export const AdvancedSimulatorPage: React.FC = () => {
 
           {/* Split Workspace Layout */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-            {/* Left Panel: Assembly Editor (40% width on lg/xl) */}
-            <div className="lg:col-span-5 h-[520px] sm:h-[620px] lg:h-[760px] relative lg:sticky lg:top-18">
+            {/* Left Panel: Assembly Editor (40% width on lg/xl, comfortable height on mobile) */}
+            <div className="lg:col-span-5 h-[420px] sm:h-[540px] lg:h-[760px] relative lg:sticky lg:top-18">
               <AssemblyEditor />
             </div>
 
             {/* Right Panel: Datapath View + Inspector Tabs (60% width on lg/xl) */}
             <div className="lg:col-span-7 space-y-4">
               {/* CPU Datapath Diagram (Shared Harvard SVG Architecture) */}
-              <div className="bg-[#1F2937] border border-[#374151] rounded-xl overflow-hidden shadow-sm">
+              <div className="bg-[#1F2937] border border-[#374151] rounded-xl overflow-hidden shadow-sm" data-tour="advanced-datapath">
                 <CPUArchitectureView customStore={customDatapathStore} />
               </div>
 
               {/* Supporting Workbench Tabs */}
-              <div className="bg-[#1F2937] border border-[#374151] rounded-xl p-4 shadow-sm space-y-3">
+              <div className="bg-[#1F2937] border border-[#374151] rounded-xl p-4 shadow-sm space-y-3" data-tour="advanced-inspectors">
                 {/* Sub Tab Switcher */}
                 <div className="flex items-center bg-[#18202C] p-1 rounded-xl border border-[#374151] overflow-x-auto">
                   {subTabs.map((tab) => {

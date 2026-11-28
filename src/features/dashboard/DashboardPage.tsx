@@ -1,7 +1,7 @@
 import React from 'react';
-import { 
-  PlayCircle, 
-  ArrowRight, 
+import {
+  PlayCircle,
+  ArrowRight,
   BookOpen,
   Sliders,
   HelpCircle,
@@ -122,7 +122,7 @@ export const DashboardPage: React.FC = () => {
   return (
     <div className="space-y-10 py-2 text-slate-100">
       {/* 1. MINIMALIST HERO WITH BLENDED CPU ANIMATION */}
-      <div 
+      <div
         ref={heroRef}
         onMouseMove={handleHeroMouseMove}
         onMouseLeave={handleHeroMouseLeave}
@@ -131,7 +131,7 @@ export const DashboardPage: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
           {/* Left Column: Clean Minimalist Branding & Compact CTAs */}
           <div className="lg:col-span-7 space-y-3.5">
-            <h1 
+            <h1
               className="text-4xl xs:text-5xl sm:text-7xl lg:text-8xl font-black tracking-tight leading-none select-none dark-metallic-text inline-block"
               style={{
                 '--mouse-sheen-shift': mousePos ? `${(mousePos.x - 50) * 1.8}%` : '0%',
@@ -145,46 +145,46 @@ export const DashboardPage: React.FC = () => {
               Interactive 8-bit Computer Organisation laboratory and CPU micro-architecture simulator.
             </p>
 
-            {/* Compact, Sleek Action Buttons */}
-            <div className="pt-2 flex flex-wrap items-center gap-2">
+            {/* Compact, Sleek Action Buttons (2x2 Grid on Mobile, Flex on Desktop) */}
+            <div className="pt-2 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
               <button
                 onClick={() => navigateTo('learn')}
-                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 sm:py-1.5 bg-slate-100 hover:bg-white text-slate-950 font-bold text-xs rounded-lg transition-all shadow-sm cursor-pointer min-w-[120px]"
+                className="min-w-0 inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 bg-slate-100 hover:bg-white text-slate-950 font-bold text-xs rounded-lg transition-all shadow-sm cursor-pointer"
               >
-                <BookOpen className="w-3.5 h-3.5" />
-                <span>Learn</span>
+                <BookOpen className="w-3.5 h-3.5 shrink-0" />
+                <span className="truncate">Learn</span>
               </button>
 
               <button
                 onClick={() => navigateTo('basic-simulator')}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#18202F] hover:bg-[#222E42] text-slate-200 border border-slate-700/80 font-medium text-xs rounded-lg transition-colors cursor-pointer"
+                className="min-w-0 inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 bg-[#18202F] hover:bg-[#222E42] text-slate-200 border border-slate-700/80 font-medium text-xs rounded-lg transition-colors cursor-pointer"
               >
-                <PlayCircle className="w-3.5 h-3.5 text-slate-300" />
-                <span>Basic Simulator</span>
+                <PlayCircle className="w-3.5 h-3.5 text-slate-300 shrink-0" />
+                <span className="truncate">Basic Simulator</span>
               </button>
 
               <button
                 onClick={() => navigateTo('advanced-simulator')}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#18202F] hover:bg-[#222E42] text-slate-200 border border-slate-700/80 font-medium text-xs rounded-lg transition-colors cursor-pointer"
+                className="min-w-0 inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 bg-[#18202F] hover:bg-[#222E42] text-slate-200 border border-slate-700/80 font-medium text-xs rounded-lg transition-colors cursor-pointer"
               >
-                <Sliders className="w-3.5 h-3.5 text-slate-300" />
-                <span>Advanced Workstation</span>
+                <Sliders className="w-3.5 h-3.5 text-slate-300 shrink-0" />
+                <span className="truncate">Advanced Workstation</span>
               </button>
 
               <button
                 onClick={() => navigateTo('knowledge-check')}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#18202F] hover:bg-[#222E42] text-slate-200 border border-slate-700/80 font-medium text-xs rounded-lg transition-colors cursor-pointer"
+                className="min-w-0 inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 bg-[#18202F] hover:bg-[#222E42] text-slate-200 border border-slate-700/80 font-medium text-xs rounded-lg transition-colors cursor-pointer"
               >
-                <HelpCircle className="w-3.5 h-3.5 text-slate-300" />
-                <span>Knowledge Check</span>
+                <HelpCircle className="w-3.5 h-3.5 text-slate-300 shrink-0" />
+                <span className="truncate">Knowledge Check</span>
               </button>
             </div>
           </div>
 
           {/* Right Column: Seamlessly Blended CPU Animation */}
           <div className="lg:col-span-5 flex items-center justify-center overflow-hidden w-full max-w-full">
-            <CpuArchitecture 
-              text="CoreLab" 
+            <CpuArchitecture
+              text="CoreLab"
               className="w-full max-w-[240px] xs:max-w-[280px] sm:max-w-[420px] max-h-[140px] xs:max-h-[160px] sm:max-h-none h-auto text-slate-700/80 cursor-pointer"
               mousePos={mousePos}
               isHovered={isHovered}

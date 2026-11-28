@@ -9,7 +9,16 @@ import { AdvancedSimulatorPage } from './features/advanced-simulator/pages/Advan
 import { KnowledgeCheckPage } from './features/knowledge-check/KnowledgeCheckPage';
 
 export const App: React.FC = () => {
-  const { currentPage } = useSimulatorStore();
+  const { currentPage, navigateTo } = useSimulatorStore();
+
+  React.useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const pageParam = params.get('page');
+    if (pageParam && ['dashboard', 'basic-simulator', 'learn', 'advanced-simulator', 'knowledge-check'].includes(pageParam)) {
+      navigateTo(pageParam as any);
+    }
+    (window as any).navigateTo = navigateTo;
+  }, [navigateTo]);
 
   const renderCurrentPage = () => {
     switch (currentPage) {

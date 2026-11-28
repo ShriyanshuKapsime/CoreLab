@@ -8,8 +8,10 @@ import {
   TrendingUp
 } from 'lucide-react';
 import { useAdvancedSimulatorStore } from '../../../store/advancedSimulatorStore';
+import { TourReplayButton, usePageTour } from '../../onboarding';
 
 export const ExecutionTracePanel: React.FC = () => {
+  usePageTour('execution-trace');
   const { executionTrace, performanceStats } = useAdvancedSimulatorStore();
 
   const totalOps = Object.values(performanceStats.opcodeDistribution).reduce((a, b) => a + b, 0);
@@ -17,7 +19,7 @@ export const ExecutionTracePanel: React.FC = () => {
   return (
     <div className="space-y-4">
       {/* Performance Summary Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5" data-tour="trace-registers">
         {/* CPI Card */}
         <div className="p-3 bg-[#1F2937] border border-[#374151] rounded-xl">
           <div className="flex items-center justify-between text-[11px] text-[#9CA3AF] mb-1">
@@ -75,7 +77,7 @@ export const ExecutionTracePanel: React.FC = () => {
 
       {/* Opcode Frequency Distribution */}
       {totalOps > 0 && (
-        <div className="bg-[#1F2937] border border-[#374151] rounded-xl p-3 space-y-2">
+        <div className="bg-[#1F2937] border border-[#374151] rounded-xl p-3 space-y-2" data-tour="trace-flags">
           <div className="flex items-center justify-between text-xs font-bold text-[#F9FAFB] uppercase tracking-wide">
             <div className="flex items-center gap-1.5">
               <BarChart3 className="w-4 h-4 text-[#38BDF8]" />
@@ -109,13 +111,14 @@ export const ExecutionTracePanel: React.FC = () => {
       )}
 
       {/* Step Execution Trace Table */}
-      <div className="bg-[#1F2937] border border-[#374151] rounded-xl overflow-hidden shadow-sm">
+      <div className="bg-[#1F2937] border border-[#374151] rounded-xl overflow-hidden shadow-sm" data-tour="trace-header">
         <div className="flex items-center justify-between px-3.5 py-2.5 bg-[#1B2431] border-b border-[#374151]">
           <div className="flex items-center gap-2">
             <Activity className="w-4 h-4 text-[#34D399]" />
             <span className="text-xs font-bold text-[#F9FAFB] uppercase tracking-wide">
               Step-by-Step Execution Trace ({executionTrace.length})
             </span>
+            <TourReplayButton tourId="execution-trace" label="Trace Tour" />
           </div>
           <span className="text-[10px] text-[#9CA3AF]">Recent instruction transitions</span>
         </div>
@@ -125,8 +128,8 @@ export const ExecutionTracePanel: React.FC = () => {
             Simulation trace is empty. Step or run instructions to record register and memory state diffs.
           </div>
         ) : (
-          <div className="max-h-72 overflow-y-auto">
-            <table className="w-full text-left font-mono text-xs">
+          <div className="max-h-72 overflow-y-auto overflow-x-auto scrollbar-thin" data-tour="trace-export">
+            <table className="min-w-[580px] w-full text-left font-mono text-xs">
               <thead className="bg-[#18202C] text-[#9CA3AF] text-[10px] uppercase border-b border-[#374151] sticky top-0">
                 <tr>
                   <th className="py-1.5 px-3">Step</th>

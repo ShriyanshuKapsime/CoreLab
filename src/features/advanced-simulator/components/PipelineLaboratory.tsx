@@ -7,6 +7,7 @@ import {
   Zap, 
   Cpu
 } from 'lucide-react';
+import { TourReplayButton, usePageTour } from '../../onboarding';
 
 export interface PipelineStageContent {
   instructionId: string;
@@ -79,6 +80,7 @@ const PIPELINE_PROGRAMS: PipelineProgram[] = [
 ];
 
 export const PipelineLaboratory: React.FC = () => {
+  usePageTour('pipeline-lab');
   const [selectedProgram, setSelectedProgram] = useState<PipelineProgram>(PIPELINE_PROGRAMS[0]);
   const [forwardingEnabled, setForwardingEnabled] = useState<boolean>(true);
   const [cycle, setCycle] = useState<number>(0);
@@ -224,9 +226,12 @@ export const PipelineLaboratory: React.FC = () => {
               <Cpu className="w-4 h-4 text-[#34D399]" />
             </div>
             <div>
-              <span className="text-xs font-bold text-[#F9FAFB] uppercase tracking-wide">
-                5-Stage Pipelining Laboratory (IF → ID → EX → MEM → WB)
-              </span>
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-bold text-[#F9FAFB] uppercase tracking-wide">
+                  5-Stage Pipelining Laboratory (IF → ID → EX → MEM → WB)
+                </span>
+                <TourReplayButton tourId="pipeline-lab" label="Pipeline Tour" />
+              </div>
               <p className="text-[10px] text-[#9CA3AF]">
                 Observe instruction overlap, RAW data hazards, stall bubbles, and forwarding bypass paths.
               </p>
@@ -241,6 +246,7 @@ export const PipelineLaboratory: React.FC = () => {
                 setForwardingEnabled(!forwardingEnabled);
                 resetPipeline();
               }}
+              data-tour="pipeline-forwarding"
               className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
                 forwardingEnabled
                   ? 'bg-[#064E3B] text-[#34D399] border-emerald-500/50 shadow-sm'
@@ -273,7 +279,7 @@ export const PipelineLaboratory: React.FC = () => {
         </div>
 
         {/* Predefined Hazard Programs Selector */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2" data-tour="pipeline-hazards">
           {PIPELINE_PROGRAMS.map((prog) => (
             <button
               key={prog.id}
@@ -299,24 +305,29 @@ export const PipelineLaboratory: React.FC = () => {
       </div>
 
       {/* Active Hazard & Forwarding Notification Banners */}
-      {activeHazard && (
-        <div className="flex items-center gap-2 px-3 py-2 bg-amber-950/80 border border-amber-700 rounded-xl text-xs text-amber-200">
-          <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
-          <span className="font-medium">{activeHazard}</span>
-        </div>
-      )}
+      <div data-tour="pipeline-stalls" className="space-y-2">
+        {activeHazard && (
+          <div className="flex items-center gap-2 px-3 py-2 bg-amber-950/80 border border-amber-700 rounded-xl text-xs text-amber-200">
+            <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
+            <span className="font-medium">{activeHazard}</span>
+          </div>
+        )}
 
-      {forwardingActive && (
-        <div className="flex items-center gap-2 px-3 py-2 bg-[#064E3B]/80 border border-emerald-500/60 rounded-xl text-xs text-[#34D399]">
-          <Zap className="w-4 h-4 text-[#34D399] shrink-0 animate-pulse" />
-          <span className="font-medium">
-            Active Data Forwarding: Value of <span className="font-mono font-bold text-white">{forwardingActive.reg}</span> bypassed directly from {forwardingActive.from} to {forwardingActive.to}!
-          </span>
-        </div>
-      )}
+        {forwardingActive && (
+          <div className="flex items-center gap-2 px-3 py-2 bg-[#064E3B]/80 border border-emerald-500/60 rounded-xl text-xs text-[#34D399]">
+            <Zap className="w-4 h-4 text-[#34D399] shrink-0 animate-pulse" />
+            <span className="font-medium">
+              Active Data Forwarding: Value of <span className="font-mono font-bold text-white">{forwardingActive.reg}</span> bypassed directly from {forwardingActive.from} to {forwardingActive.to}!
+            </span>
+          </div>
+        )}
+      </div>
 
-      {/* 5-Stage Visual Pipeline Diagram */}
-      <div className="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
+      {/* 5-Stage Visual Pipeline Diagram (Horizontally scrollable on mobile, 5-col grid on desktop) */}
+      <div className="sm:hidden flex items-center justify-between text-[10px] text-slate-400 font-mono px-1">
+        <span>👆 Swipe horizontally to inspect 5 stages (IF → WB)</span>
+      </div>
+      <div className="flex sm:grid sm:grid-cols-5 gap-2.5 overflow-x-auto pb-2 scrollbar-thin snap-x" data-tour="pipeline-stages">
         {stages.map((st, idx) => {
           const isBubble = st.content?.isBubble;
           const hasInst = st.content !== null;
@@ -333,7 +344,10 @@ export const PipelineLaboratory: React.FC = () => {
           }
 
           return (
-            <div key={st.id} className={`p-3 rounded-xl border flex flex-col justify-between min-h-[160px] ${bg}`}>
+            <div 
+              key={st.id} 
+              className={`p-3 rounded-xl border flex flex-col justify-between min-h-[160px] min-w-[210px] xs:min-w-[230px] sm:min-w-0 snap-center shrink-0 sm:shrink ${bg}`}
+            >
               <div>
                 <div className="flex items-center justify-between mb-1.5">
                   <span className="font-mono text-xs font-bold text-[#F9FAFB]">{st.name}</span>
@@ -364,7 +378,7 @@ export const PipelineLaboratory: React.FC = () => {
 
               {/* Latch Connection Arrow */}
               {idx < stages.length - 1 && (
-                <div className="hidden sm:flex justify-end mt-2 text-[#6B7280]">
+                <div className="flex justify-end mt-2 text-[#6B7280]">
                   <ArrowRight className="w-3.5 h-3.5" />
                 </div>
               )}
@@ -374,7 +388,7 @@ export const PipelineLaboratory: React.FC = () => {
       </div>
 
       {/* Pipeline Telemetry Bar */}
-      <div className="p-3 bg-[#1B2431] border border-[#374151] rounded-xl flex flex-wrap items-center justify-between text-xs font-mono gap-3">
+      <div className="p-3 bg-[#1B2431] border border-[#374151] rounded-xl flex flex-wrap items-center justify-between text-xs font-mono gap-3" data-tour="pipeline-metrics">
         <div className="flex items-center gap-4">
           <div>
             <span className="text-[#9CA3AF]">Clock Cycle:</span>{' '}

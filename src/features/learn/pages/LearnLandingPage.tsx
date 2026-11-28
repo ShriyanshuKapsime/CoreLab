@@ -5,8 +5,10 @@ import {
   getOverallProgress,
   getModuleProgress
 } from '../data/curriculumData';
+import { TourReplayButton, usePageTour } from '../../onboarding';
 
 export const LearnLandingPage: React.FC = () => {
+  usePageTour('learn-landing');
   const {
     completedLessonIds,
     lastStudiedLessonId,
@@ -41,13 +43,14 @@ export const LearnLandingPage: React.FC = () => {
     <div className="min-h-screen bg-[#0A0D14] text-slate-100 py-6 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto space-y-6">
         {/* COMPACT & ELEGANT HEADER WITH INTEGRATED PROGRESS */}
-        <div className="bg-[#111827] border border-[#1F2937] rounded-xl p-4 sm:p-6 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-5">
+        <div className="bg-[#111827] border border-[#1F2937] rounded-xl p-4 sm:p-6 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-5" data-tour="learn-header">
           <div className="max-w-xl">
             <div className="flex items-center gap-2 mb-1.5">
               <span className="w-2 h-2 rounded-full bg-slate-400" />
               <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 font-mono">
                 CoreLab Learning Centre
               </span>
+              <TourReplayButton tourId="learn-landing" />
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
               Computer Organisation &amp; Architecture
@@ -103,6 +106,7 @@ export const LearnLandingPage: React.FC = () => {
           {/* Track 1: Concept Academy Card */}
           <div
             onClick={() => setActiveArea('academy')}
+            data-tour="track-academy"
             className="group bg-[#111827] border border-[#1F2937] hover:border-slate-500/70 rounded-xl p-3.5 sm:p-5 cursor-pointer transition-all hover:bg-[#151D2D] flex flex-col justify-between"
           >
             <div>
@@ -133,6 +137,7 @@ export const LearnLandingPage: React.FC = () => {
               setSelectedExplorerComponent(null);
               setActiveArea('explorer');
             }}
+            data-tour="track-explorer"
             className="group bg-[#111827] border border-[#1F2937] hover:border-slate-500/70 rounded-xl p-3.5 sm:p-5 cursor-pointer transition-all hover:bg-[#151D2D] flex flex-col justify-between"
           >
             <div>
@@ -167,7 +172,7 @@ export const LearnLandingPage: React.FC = () => {
             <span className="text-xs text-slate-400">Click any module to begin</span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" data-tour="syllabus-grid">
             {allModules.map((mod) => {
               const stats = getModuleProgress(mod.id, completedLessonIds);
 

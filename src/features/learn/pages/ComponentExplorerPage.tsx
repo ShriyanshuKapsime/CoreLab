@@ -8,8 +8,10 @@ import {
 import { ComponentExplorerNav } from '../components/explorer/ComponentExplorerNav';
 import { ComponentCard } from '../components/explorer/ComponentCard';
 import { ComponentDetailedView } from '../components/explorer/ComponentDetailedView';
+import { TourReplayButton, usePageTour } from '../../onboarding';
 
 export const ComponentExplorerPage: React.FC = () => {
+  usePageTour('component-explorer');
   const { selectedExplorerComponentId, setSelectedExplorerComponent, setActiveArea } =
     useLearnStore();
 
@@ -55,9 +57,12 @@ export const ComponentExplorerPage: React.FC = () => {
             )}
           </div>
 
-          <span className="text-xs text-slate-400 hidden sm:inline">
-            3D Hardware Inspection Lab
-          </span>
+          <div className="flex items-center gap-2">
+            <TourReplayButton tourId="component-explorer" label="Explorer Tour" />
+            <span className="text-xs text-slate-400 hidden sm:inline">
+              3D Hardware Inspection Lab
+            </span>
+          </div>
         </div>
       </header>
 
@@ -75,7 +80,7 @@ export const ComponentExplorerPage: React.FC = () => {
           /* Catalog Grid View */
           <div>
             {/* Header Title */}
-            <div className="mb-6">
+            <div className="mb-6" data-tour="explorer-3d-hint">
               <div className="flex items-center gap-2 mb-2">
                 <span className="px-2.5 py-0.5 text-xs font-bold uppercase rounded bg-emerald-950 border border-emerald-500/40 text-emerald-300">
                   Hardware Laboratory
@@ -91,7 +96,7 @@ export const ComponentExplorerPage: React.FC = () => {
             </div>
 
             {/* Category Filter Nav */}
-            <div className="mb-6">
+            <div className="mb-6" data-tour="explorer-nav">
               <ComponentExplorerNav
                 selectedCategory={selectedCategory}
                 onSelectCategory={setSelectedCategory}
@@ -100,7 +105,7 @@ export const ComponentExplorerPage: React.FC = () => {
             </div>
 
             {/* Component Cards Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6" data-tour="explorer-grid">
               {filteredComponents.map((item) => (
                 <ComponentCard
                   key={item.id}

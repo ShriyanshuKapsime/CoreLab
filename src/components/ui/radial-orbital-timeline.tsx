@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { ArrowRight, Link } from "lucide-react";
+import { ArrowRight, Link, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -25,7 +25,7 @@ export interface RadialOrbitalTimelineProps {
 
 export default function RadialOrbitalTimeline({
   timelineData,
-  className = "w-full h-[460px] xs:h-[500px] sm:h-[580px]",
+  className = "w-full h-[420px] xs:h-[480px] sm:h-[580px]",
 }: RadialOrbitalTimelineProps) {
   const [expandedItems, setExpandedItems] = useState<Record<number, boolean>>(
     {}
@@ -168,7 +168,7 @@ export default function RadialOrbitalTimeline({
         </span>
       </div>
 
-      <div className="relative w-full max-w-4xl h-full flex items-center justify-center transform scale-[0.68] xs:scale-[0.78] sm:scale-95 md:scale-100 origin-center transition-transform">
+      <div className="relative w-full max-w-4xl h-full flex items-center justify-center transform scale-[0.60] xs:scale-[0.72] sm:scale-95 md:scale-100 origin-center transition-transform">
         <div
           className="absolute w-full h-full flex items-center justify-center"
           ref={orbitRef}
@@ -259,98 +259,122 @@ export default function RadialOrbitalTimeline({
 
                 <div
                   className={`
-                  absolute top-12 whitespace-nowrap text-center left-1/2 -translate-x-1/2
-                  text-xs font-semibold tracking-wider font-mono
+                  absolute top-11 whitespace-nowrap sm:whitespace-nowrap text-center left-1/2 -translate-x-1/2
+                  max-w-[85px] xs:max-w-[110px] sm:max-w-none truncate sm:overflow-visible
+                  text-[10px] sm:text-xs font-semibold tracking-wider font-mono
                   transition-all duration-300
-                  ${isExpanded ? "text-slate-100 scale-110 font-bold" : "text-slate-400"}
+                  ${isExpanded ? "text-slate-100 scale-105 font-bold" : "text-slate-400"}
                 `}
                 >
                   {item.title}
                 </div>
-
-                {isExpanded && (
-                  <Card className="absolute top-20 left-1/2 -translate-x-1/2 w-72 max-w-[calc(100vw-36px)] bg-[#111827]/95 backdrop-blur-xl border border-slate-700 shadow-2xl shadow-black/80 overflow-visible z-50">
-                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-px h-3 bg-slate-500"></div>
-                    <CardHeader className="pb-2">
-                      <div className="flex justify-between items-center">
-                        <Badge
-                          className={`px-2 text-[10px] font-mono ${getStatusStyles(
-                            item.status
-                          )}`}
-                        >
-                          {item.category.toUpperCase()}
-                        </Badge>
-                        <span className="text-[10px] font-mono text-slate-400">
-                          {item.date}
-                        </span>
-                      </div>
-                      <CardTitle className="text-sm font-bold text-slate-100 mt-2">
-                        {item.title}
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent className="text-xs text-slate-300 space-y-3">
-                      <p className="leading-relaxed text-slate-400">{item.content}</p>
-
-                      {item.onAction && (
-                        <div className="pt-1">
-                          <Button
-                            variant="default"
-                            size="sm"
-                            className="w-full h-8 text-xs font-bold bg-slate-100 hover:bg-white text-slate-950 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              item.onAction?.();
-                            }}
-                          >
-                            <span>{item.actionLabel || "Launch Environment"}</span>
-                            <ArrowRight size={12} />
-                          </Button>
-                        </div>
-                      )}
-
-                      {item.relatedIds.length > 0 && (
-                        <div className="pt-2 border-t border-slate-800">
-                          <div className="flex items-center mb-1.5">
-                            <Link size={10} className="text-slate-400 mr-1" />
-                            <h4 className="text-[10px] uppercase tracking-wider font-mono text-slate-400">
-                              Connected Workspaces
-                            </h4>
-                          </div>
-                          <div className="flex flex-wrap gap-1">
-                            {item.relatedIds.map((relatedId) => {
-                              const relatedItem = timelineData.find(
-                                (i) => i.id === relatedId
-                              );
-                              return (
-                                <Button
-                                  key={relatedId}
-                                  variant="outline"
-                                  size="sm"
-                                  className="flex items-center h-6 px-2 py-0 text-[10px] rounded border-slate-700 bg-slate-900/60 hover:bg-slate-800 text-slate-300 hover:text-white transition-all cursor-pointer"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    toggleItem(relatedId);
-                                  }}
-                                >
-                                  {relatedItem?.title}
-                                  <ArrowRight
-                                    size={8}
-                                    className="ml-1 text-slate-400"
-                                  />
-                                </Button>
-                              );
-                            })}
-                          </div>
-                        </div>
-                      )}
-                    </CardContent>
-                  </Card>
-                )}
               </div>
             );
           })}
         </div>
       </div>
+
+      {/* Floating Centered Expanded Workspace Modal (Accessible on Both Mobile & Desktop) */}
+      {activeNodeId !== null && (() => {
+        const activeItem = timelineData.find((i) => i.id === activeNodeId);
+        if (!activeItem) return null;
+        return (
+          <div 
+            className="absolute inset-x-3 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 bottom-3 sm:bottom-auto z-50 flex justify-center pointer-events-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <Card className="w-full sm:w-80 max-w-sm bg-[#111827]/98 backdrop-blur-xl border border-slate-700 shadow-2xl shadow-black/95 z-50 animate-in fade-in zoom-in-95 duration-150">
+              <CardHeader className="pb-2">
+                <div className="flex justify-between items-center">
+                  <Badge
+                    className={`px-2 text-[10px] font-mono ${getStatusStyles(
+                      activeItem.status
+                    )}`}
+                  >
+                    {activeItem.category.toUpperCase()}
+                  </Badge>
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-mono text-slate-400">
+                      {activeItem.date}
+                    </span>
+                    <button
+                      onClick={() => {
+                        setActiveNodeId(null);
+                        setExpandedItems({});
+                        setAutoRotate(true);
+                        setPulseEffect({});
+                      }}
+                      className="p-1 rounded text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+                      title="Close"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+                <CardTitle className="text-sm font-bold text-slate-100 mt-2">
+                  {activeItem.title}
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="text-xs text-slate-300 space-y-3">
+                <p className="leading-relaxed text-slate-400">{activeItem.content}</p>
+
+                {activeItem.onAction && (
+                  <div className="pt-1">
+                    <Button
+                      variant="default"
+                      size="sm"
+                      className="w-full h-8 text-xs font-bold bg-slate-100 hover:bg-white text-slate-950 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        activeItem.onAction?.();
+                      }}
+                    >
+                      <span>{activeItem.actionLabel || "Launch Environment"}</span>
+                      <ArrowRight size={12} />
+                    </Button>
+                  </div>
+                )}
+
+                {activeItem.relatedIds.length > 0 && (
+                  <div className="pt-2 border-t border-slate-800">
+                    <div className="flex items-center mb-1.5">
+                      <Link size={10} className="text-slate-400 mr-1" />
+                      <h4 className="text-[10px] uppercase tracking-wider font-mono text-slate-400">
+                        Connected Workspaces
+                      </h4>
+                    </div>
+                    <div className="flex flex-wrap gap-1">
+                      {activeItem.relatedIds.map((relatedId) => {
+                        const relatedItem = timelineData.find(
+                          (i) => i.id === relatedId
+                        );
+                        return (
+                          <Button
+                            key={relatedId}
+                            variant="outline"
+                            size="sm"
+                            className="flex items-center h-6 px-2 py-0 text-[10px] rounded border-slate-700 bg-slate-900/60 hover:bg-slate-800 text-slate-300 hover:text-white transition-all cursor-pointer"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              toggleItem(relatedId);
+                            }}
+                          >
+                            {relatedItem?.title}
+                            <ArrowRight
+                              size={8}
+                              className="ml-1 text-slate-400"
+                            />
+                          </Button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          </div>
+        );
+      })()}
     </div>
   );
 }

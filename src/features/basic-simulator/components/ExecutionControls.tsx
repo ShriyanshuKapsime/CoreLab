@@ -52,17 +52,16 @@ export const ExecutionControls: React.FC = () => {
   const currentMicro = snapshot.microStep;
 
   return (
-    <div className="bg-[#1F2937] border border-[#374151] rounded-xl px-3 sm:px-4 py-2 sm:py-2.5 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 text-[#F9FAFB]">
-      {/* Row 1 on mobile: Mode Segmented Pill + Speed Pill (Desktop left aligned) */}
-      <div className="flex items-center justify-between sm:justify-start gap-2 w-full sm:w-auto order-1">
-        {/* Mode Selector Segmented Pill */}
-        <div className="inline-flex rounded-lg bg-[#111827] p-0.5 border border-[#374151] text-xs" data-tour="execution-mode">
+    <div className="bg-[#1F2937] border border-[#374151] rounded-xl px-3 sm:px-4 py-2.5 sm:py-2.5 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 text-[#F9FAFB]">
+      {/* Row 1 on mobile: Mode Segmented Tabs (Desktop: left-aligned) */}
+      <div className="flex items-center justify-between gap-2 w-full sm:w-auto order-1">
+        <div className="w-full sm:w-auto inline-flex rounded-xl bg-[#111827] p-1 border border-[#374151] text-xs shadow-inner" data-tour="execution-mode">
           <button
             onClick={() => setExecutionMode('instruction')}
             title="Step by full instruction cycles"
-            className={`px-2.5 sm:px-3 py-1 rounded-md font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+            className={`flex-1 sm:flex-initial px-3 py-1.5 rounded-lg font-semibold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
               executionMode === 'instruction'
-                ? 'bg-[#3A4553] text-[#F9FAFB] shadow-xs font-bold border border-[#4B5563]'
+                ? 'bg-[#3A4553] text-[#F9FAFB] shadow-sm font-bold border border-[#4B5563]'
                 : 'text-[#9CA3AF] hover:text-[#F9FAFB]'
             }`}
           >
@@ -73,9 +72,9 @@ export const ExecutionControls: React.FC = () => {
           <button
             onClick={() => setExecutionMode('micro')}
             title="Step through individual machine clock cycles (T0 -> T1 -> T2 -> T3 -> T4)"
-            className={`px-2.5 sm:px-3 py-1 rounded-md font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+            className={`flex-1 sm:flex-initial px-3 py-1.5 rounded-lg font-semibold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
               executionMode === 'micro'
-                ? 'bg-[#3A4553] text-[#F9FAFB] shadow-xs font-bold border border-[#4B5563]'
+                ? 'bg-[#3A4553] text-[#F9FAFB] shadow-sm font-bold border border-[#4B5563]'
                 : 'text-[#9CA3AF] hover:text-[#F9FAFB]'
             }`}
           >
@@ -84,43 +83,26 @@ export const ExecutionControls: React.FC = () => {
             <span className="sm:hidden">Micro-Step</span>
           </button>
         </div>
-
-        {/* Speed Controls on Mobile (inline in Row 1) */}
-        <div className="sm:hidden inline-flex rounded-lg bg-[#111827] p-0.5 border border-[#374151]">
-          {speeds.map((s) => (
-            <button
-              key={s}
-              onClick={() => setSpeed(s)}
-              className={`px-2 py-0.5 text-xs font-semibold rounded-md transition-all cursor-pointer ${
-                speed === s
-                  ? 'bg-slate-700 text-white shadow-xs font-bold border border-slate-600'
-                  : 'text-slate-400 hover:text-white'
-              }`}
-            >
-              {s}x
-            </button>
-          ))}
-        </div>
       </div>
 
-      {/* Row 2 on mobile: Execution Step, Autoplay, Prev, Reset Actions */}
-      <div className="flex items-center justify-between sm:justify-start gap-1.5 sm:gap-2.5 w-full sm:w-auto order-2 sm:order-1" data-tour="execution-controls">
+      {/* Row 2 on mobile: Execution Controls (Step, Autoplay, Prev, Reset) */}
+      <div className="flex items-center justify-between sm:justify-start gap-1.5 sm:gap-2 w-full sm:w-auto order-2 sm:order-1" data-tour="execution-controls">
         {/* Previous Step (Undo) */}
         <button
           onClick={handleStepBackward}
           disabled={!canStepBack}
           title="Step back to previous CPU state"
-          className={`inline-flex items-center justify-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all ${
+          className={`inline-flex items-center justify-center gap-1 px-3 py-2 sm:py-1.5 rounded-xl text-xs font-semibold border transition-all shrink-0 ${
             canStepBack
-              ? 'bg-[#2A3441] hover:bg-[#344252] text-[#F9FAFB] border-[#3A4553] shadow-xs cursor-pointer'
+              ? 'bg-[#2A3441] hover:bg-[#344252] text-[#F9FAFB] border-[#3A4553] shadow-xs cursor-pointer active:scale-95'
               : 'bg-[#18202F] text-[#4B5563] border-[#374151] cursor-not-allowed opacity-50'
           }`}
         >
-          <ChevronLeft className="w-3.5 h-3.5" />
+          <ChevronLeft className="w-4 h-4" />
           <span className="hidden sm:inline">Previous</span>
         </button>
 
-        {/* Unified Primary Execution Step Button */}
+        {/* Primary Step Button */}
         <button
           onClick={handleStep}
           disabled={isHalted}
@@ -129,15 +111,15 @@ export const ExecutionControls: React.FC = () => {
               ? 'Advance one clock cycle / T-State (FETCH → DECODE → EXECUTE → MEMORY → WRITE-BACK)'
               : 'Execute the entire next instruction cycle'
           }
-          className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer border shadow-sm ${
+          className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 sm:py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer border shadow-sm active:scale-98 ${
             !isHalted
-              ? 'bg-[#064E3B] hover:bg-emerald-800 text-[#34D399] border-emerald-500/50 hover:shadow-emerald-950/50'
+              ? 'bg-emerald-600 hover:bg-emerald-500 text-white border-emerald-400/60 shadow-emerald-950/40'
               : 'bg-[#18202F] text-[#4B5563] border-[#374151] cursor-not-allowed opacity-60'
           }`}
         >
           {executionMode === 'micro' ? (
             <>
-              <Cpu className={`w-3.5 h-3.5 shrink-0 ${clockPulse ? 'text-[#34D399] scale-110' : 'text-emerald-400'}`} />
+              <Cpu className={`w-3.5 h-3.5 shrink-0 ${clockPulse ? 'text-white scale-110' : 'text-emerald-200'}`} />
               <span className="truncate">Step {currentMicro ? `${currentMicro.tState}` : 'T-State'}</span>
               <ChevronRight className="w-3.5 h-3.5 shrink-0" />
             </>
@@ -154,7 +136,7 @@ export const ExecutionControls: React.FC = () => {
           onClick={toggleAutoplay}
           disabled={isHalted && !isPlaying}
           title={isPlaying ? 'Pause simulation' : 'Autoplay continuous execution'}
-          className={`inline-flex items-center justify-center gap-1 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
+          className={`inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer shrink-0 active:scale-95 ${
             isPlaying
               ? 'bg-[#78350F] hover:bg-amber-900 text-[#FDE68A] border-amber-500/50 shadow-xs ring-1 ring-amber-500/30'
               : isHalted
@@ -170,7 +152,7 @@ export const ExecutionControls: React.FC = () => {
           ) : (
             <>
               <Play className="w-3.5 h-3.5 fill-current shrink-0" />
-              <span className="hidden xs:inline">Autoplay</span>
+              <span className="hidden xs:inline">Play</span>
             </>
           )}
         </button>
@@ -179,28 +161,18 @@ export const ExecutionControls: React.FC = () => {
         <button
           onClick={resetSimulation}
           title="Reset CPU to initial program state"
-          className="inline-flex items-center justify-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#2A3441] hover:bg-[#344252] text-[#D1D5DB] hover:text-[#F9FAFB] border border-[#3A4553] shadow-xs transition-all cursor-pointer"
+          className="inline-flex items-center justify-center gap-1 px-3 py-2 sm:py-1.5 rounded-xl text-xs font-semibold bg-[#2A3441] hover:bg-[#344252] text-[#D1D5DB] hover:text-[#F9FAFB] border border-[#3A4553] shadow-xs transition-all cursor-pointer shrink-0 active:scale-95"
         >
           <RotateCcw className="w-3.5 h-3.5 text-[#9CA3AF] shrink-0" />
           <span className="hidden xs:inline">Reset</span>
         </button>
       </div>
 
-      {/* Right Section on Desktop: T-State Badge & Desktop Speed Control */}
-      <div className="hidden sm:flex flex-wrap items-center gap-2.5 order-3">
-        {/* Live T-State Machine Badge */}
-        {executionMode === 'micro' && currentMicro && (
-          <div className="inline-flex items-center gap-1.5 text-xs font-mono font-bold bg-[#111827] text-[#34D399] px-2.5 py-1 rounded-lg border border-emerald-500/30">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#34D399] animate-pulse" />
-            <span>{currentMicro.tState}: {currentMicro.stage}</span>
-            <span className="text-[#6B7280] font-normal text-[10px]">({currentMicro.index + 1}/{currentMicro.total})</span>
-          </div>
-        )}
-
-        {/* Speed Controls */}
+      {/* Row 3 on mobile / Right Section on Desktop: Speed Controls */}
+      <div className="flex items-center justify-between sm:justify-start gap-2 sm:gap-2.5 w-full sm:w-auto order-3 pt-1.5 sm:pt-0 border-t sm:border-t-0 border-[#374151]/50">
         <div className="flex items-center gap-1.5 text-xs text-[#9CA3AF]">
           <Gauge className="w-3.5 h-3.5 text-[#6B7280]" />
-          <span className="font-medium">Speed:</span>
+          <span className="font-medium text-[11px] sm:text-xs">Speed:</span>
         </div>
 
         <div className="inline-flex rounded-lg bg-[#111827] p-0.5 border border-[#374151]">
@@ -208,7 +180,7 @@ export const ExecutionControls: React.FC = () => {
             <button
               key={s}
               onClick={() => setSpeed(s)}
-              className={`px-2 py-0.5 text-xs font-semibold rounded-md transition-all cursor-pointer ${
+              className={`px-2.5 sm:px-2 py-1 sm:py-0.5 text-xs font-semibold rounded-md transition-all cursor-pointer ${
                 speed === s
                   ? 'bg-slate-700 text-white shadow-xs font-bold border border-slate-600'
                   : 'text-slate-400 hover:text-white'

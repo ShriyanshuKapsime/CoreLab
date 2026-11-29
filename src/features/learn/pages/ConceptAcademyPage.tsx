@@ -68,32 +68,38 @@ export const ConceptAcademyPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#0A0D14] text-slate-100 flex flex-col">
       {/* Top Breadcrumb & Action Bar */}
-      <header className="sticky top-0 z-20 bg-[#0F141F]/90 backdrop-blur-md border-b border-[#1F2937] px-4 py-2.5">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-xs text-slate-400">
+      <header className="sticky top-0 z-20 bg-[#0F141F]/90 backdrop-blur-md border-b border-[#1F2937] px-3 sm:px-4 py-2 sm:py-2.5">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 text-xs text-slate-400 min-w-0 flex-1">
             <button
               onClick={() => setActiveArea('landing')}
-              className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#161F2E] hover:bg-[#1E293B] text-slate-200 transition-colors font-medium"
+              className="flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded bg-[#161F2E] hover:bg-[#1E293B] text-slate-200 transition-colors font-medium shrink-0 cursor-pointer"
+              title="Return to Learn Hub"
             >
               <span>←</span>
-              <span>Learn Hub</span>
+              <span className="hidden sm:inline">Learn Hub</span>
+              <span className="sm:hidden">Hub</span>
             </button>
-            <span className="text-slate-600">/</span>
-            <span className="font-semibold text-slate-300 hidden sm:inline">Concept Academy</span>
-            <span className="text-slate-600 hidden sm:inline">/</span>
-            <span className="text-emerald-400 font-semibold truncate max-w-[200px]">
+            <span className="text-slate-600 shrink-0">/</span>
+            <span className="font-semibold text-slate-300 hidden md:inline shrink-0">Concept Academy</span>
+            <span className="text-slate-600 hidden md:inline shrink-0">/</span>
+            <span className="text-emerald-400 font-semibold truncate text-[11px] sm:text-xs">
               Mod {currentModule.number}: {currentLesson.title}
             </span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <TourReplayButton tourId="concept-academy" label="Lesson Tour" />
-            {/* Mobile Sidebar Toggle */}
+            {/* Mobile Sidebar Toggle Button */}
             <button
               onClick={() => setSidebarOpenMobile(!sidebarOpenMobile)}
-              className="lg:hidden px-3 py-1 text-xs rounded bg-[#161F2E] border border-[#334155] text-slate-200 font-semibold"
+              className="lg:hidden px-2.5 py-1.5 text-xs rounded-lg bg-emerald-950/80 border border-emerald-500/50 text-emerald-300 hover:text-white hover:bg-emerald-900 font-semibold flex items-center gap-1.5 shrink-0 cursor-pointer shadow-sm active:scale-95 transition-all"
+              aria-label="Toggle Curriculum Outline"
             >
-              {sidebarOpenMobile ? 'Close Outline' : 'Curriculum'}
+              <svg className="w-3.5 h-3.5 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+              <span>{sidebarOpenMobile ? 'Close' : 'Curriculum'}</span>
             </button>
           </div>
         </div>
@@ -104,7 +110,7 @@ export const ConceptAcademyPage: React.FC = () => {
         {/* Mobile Backdrop Overlay */}
         {sidebarOpenMobile && (
           <div
-            className="fixed inset-0 bg-black/70 backdrop-blur-xs z-25 lg:hidden animate-in fade-in duration-150"
+            className="fixed inset-0 bg-black/75 backdrop-blur-xs z-50 lg:hidden animate-in fade-in duration-150"
             onClick={() => setSidebarOpenMobile(false)}
           />
         )}
@@ -112,12 +118,12 @@ export const ConceptAcademyPage: React.FC = () => {
         {/* Left Curriculum Sidebar */}
         <aside
           data-tour="academy-sidebar-nav"
-          className={`fixed lg:sticky top-[45px] lg:top-[45px] left-0 z-30 w-80 max-w-[85vw] h-[calc(100vh-45px)] bg-[#0B0F19] border-r border-[#1F2937] flex flex-col shrink-0 transition-transform duration-200 ${
+          className={`fixed lg:sticky top-0 lg:top-14 left-0 z-50 lg:z-20 w-80 max-w-[85vw] h-screen lg:h-[calc(100vh-56px)] bg-[#0B0F19] border-r border-[#1F2937] flex flex-col shrink-0 transition-transform duration-200 shadow-2xl lg:shadow-none ${
             sidebarOpenMobile ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
           }`}
         >
           {/* Sidebar Header */}
-          <div className="p-4 border-b border-[#1F2937] flex items-center justify-between bg-[#0F141F]">
+          <div className="p-3.5 sm:p-4 border-b border-[#1F2937] flex items-center justify-between bg-[#0F141F]">
             <div>
               <h2 className="text-xs font-bold uppercase tracking-wider text-slate-200">
                 Curriculum Syllabus
@@ -126,7 +132,16 @@ export const ConceptAcademyPage: React.FC = () => {
                 6 Academic Modules • 57 Lessons
               </span>
             </div>
-            <span className="px-2 py-0.5 text-[10px] font-bold rounded bg-emerald-950 border border-emerald-500/40 text-emerald-300">
+            <button
+              onClick={() => setSidebarOpenMobile(false)}
+              className="lg:hidden p-1.5 rounded-lg bg-[#161F2E] text-slate-400 hover:text-white border border-[#334155] cursor-pointer"
+              aria-label="Close sidebar"
+            >
+              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M18 6L6 18M6 6l12 12" />
+              </svg>
+            </button>
+            <span className="hidden lg:inline px-2 py-0.5 text-[10px] font-bold rounded bg-emerald-950 border border-emerald-500/40 text-emerald-300">
               Undergraduate
             </span>
           </div>
@@ -227,29 +242,31 @@ export const ConceptAcademyPage: React.FC = () => {
           {/* Header */}
           <LessonHeader module={currentModule} lesson={currentLesson} />
 
-          {/* Section Navigation Tabs (Scrollable on small mobile) */}
+          {/* Section Navigation Tabs (Compact on mobile so no tabs get cut off) */}
           <div className="flex items-center justify-between border-b border-[#1F2937] mb-6 pb-2 overflow-x-auto scrollbar-none gap-2" data-tour="lesson-tabs">
             <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               <button
                 onClick={() => setActiveTab('theory')}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                   activeTab === 'theory'
                     ? 'bg-emerald-950/80 text-emerald-300 border border-emerald-500/50 shadow-sm'
                     : 'text-slate-400 hover:text-slate-200 hover:bg-[#161F2E]'
                 }`}
               >
-                <span>Theory &amp; Visuals</span>
+                <span className="hidden sm:inline">Theory &amp; Visuals</span>
+                <span className="sm:hidden">Theory</span>
               </button>
 
               <button
                 onClick={() => setActiveTab('examples')}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                   activeTab === 'examples'
                     ? 'bg-sky-950/80 text-sky-300 border border-sky-500/50 shadow-sm'
                     : 'text-slate-400 hover:text-slate-200 hover:bg-[#161F2E]'
                 }`}
               >
-                <span>Worked Examples</span>
+                <span className="hidden sm:inline">Worked Examples</span>
+                <span className="sm:hidden">Examples</span>
                 <span
                   className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-bold ${
                     activeTab === 'examples'
@@ -263,13 +280,14 @@ export const ConceptAcademyPage: React.FC = () => {
 
               <button
                 onClick={() => setActiveTab('quiz')}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                   activeTab === 'quiz'
                     ? 'bg-purple-950/80 text-purple-300 border border-purple-500/50 shadow-sm'
                     : 'text-slate-400 hover:text-slate-200 hover:bg-[#161F2E]'
                 }`}
               >
-                <span>Summary &amp; Quiz</span>
+                <span className="hidden sm:inline">Summary &amp; Quiz</span>
+                <span className="sm:hidden">Quiz</span>
                 <span
                   className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-bold ${
                     activeTab === 'quiz'

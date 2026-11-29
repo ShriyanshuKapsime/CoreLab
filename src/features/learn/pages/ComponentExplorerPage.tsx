@@ -30,36 +30,38 @@ export const ComponentExplorerPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#0A0D14] text-slate-100 flex flex-col">
       {/* Top Breadcrumb & Action Bar */}
-      <header className="sticky top-0 z-20 bg-[#0F141F]/90 backdrop-blur-md border-b border-[#1F2937] px-4 py-2.5">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-xs text-slate-400">
+      <header className="sticky top-0 z-20 bg-[#0F141F]/90 backdrop-blur-md border-b border-[#1F2937] px-3.5 sm:px-4 py-2 sm:py-2.5">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-3">
+          <div className="flex items-center gap-1.5 sm:gap-2 text-xs text-slate-400 min-w-0 flex-1">
             <button
               onClick={() => setActiveArea('landing')}
-              className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#161F2E] hover:bg-[#1E293B] text-slate-200 transition-colors font-medium"
+              className="flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded bg-[#161F2E] hover:bg-[#1E293B] text-slate-200 transition-colors font-medium shrink-0 cursor-pointer"
             >
               <span>←</span>
-              <span>Learn Hub</span>
+              <span className="hidden sm:inline">Learn Hub</span>
+              <span className="sm:hidden">Hub</span>
             </button>
-            <span className="text-slate-600">/</span>
+            <span className="text-slate-600 shrink-0">/</span>
             <button
               onClick={() => setSelectedExplorerComponent(null)}
-              className="font-semibold text-slate-300 hover:text-white transition-colors"
+              className="font-semibold text-slate-300 hover:text-white transition-colors shrink-0 cursor-pointer"
             >
-              Component Explorer
+              <span className="hidden sm:inline">Component Explorer</span>
+              <span className="sm:hidden">Explorer</span>
             </button>
             {selectedComponent && (
               <>
-                <span className="text-slate-600">/</span>
-                <span className="text-emerald-400 font-semibold truncate max-w-[200px]">
+                <span className="text-slate-600 shrink-0">/</span>
+                <span className="text-emerald-400 font-semibold truncate text-[11px] sm:text-xs">
                   {selectedComponent.name}
                 </span>
               </>
             )}
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             <TourReplayButton tourId="component-explorer" label="Explorer Tour" />
-            <span className="text-xs text-slate-400 hidden sm:inline">
+            <span className="text-xs text-slate-400 hidden md:inline">
               3D Hardware Inspection Lab
             </span>
           </div>

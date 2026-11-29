@@ -68,9 +68,9 @@ export const AdvancedSimulatorPage: React.FC = () => {
   };
 
   const mainTabs = [
-    { id: 'workbench' as AdvancedMainTab, label: 'Assembly IDE & Datapath', icon: <Code2 className="w-4 h-4" /> },
-    { id: 'pipeline' as AdvancedMainTab, label: '5-Stage Pipeline Lab', icon: <Layers className="w-4 h-4" /> },
-    { id: 'trace' as AdvancedMainTab, label: 'Trace & Architecture Stats', icon: <Activity className="w-4 h-4" /> },
+    { id: 'workbench' as AdvancedMainTab, label: 'Assembly IDE & Datapath', mobileLabel: 'IDE & Datapath', icon: <Code2 className="w-4 h-4 shrink-0" /> },
+    { id: 'pipeline' as AdvancedMainTab, label: '5-Stage Pipeline Lab', mobileLabel: 'Pipeline Lab', icon: <Layers className="w-4 h-4 shrink-0" /> },
+    { id: 'trace' as AdvancedMainTab, label: 'Trace & Architecture Stats', mobileLabel: 'Trace & Stats', icon: <Activity className="w-4 h-4 shrink-0" /> },
   ];
 
   const subTabs = [
@@ -86,44 +86,49 @@ export const AdvancedSimulatorPage: React.FC = () => {
   return (
     <div className="space-y-4 py-2 text-[#F9FAFB]">
       {/* Top Breadcrumb & Page Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 bg-[#1F2937] border border-[#374151] rounded-2xl px-5 py-3.5 shadow-sm">
-        <div className="flex items-center gap-3">
-          <button
-            onClick={() => navigateTo('dashboard')}
-            className="flex items-center gap-1.5 text-xs text-[#9CA3AF] hover:text-[#F9FAFB] font-medium transition-colors cursor-pointer"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Dashboard</span>
-          </button>
-          <span className="text-[#4B5563]">/</span>
-          <div className="flex items-center gap-2">
-            <div className="w-2 h-2 rounded-full bg-[#34D399] animate-pulse" />
-            <h1 className="text-sm font-bold text-[#F9FAFB] tracking-wide">
-              ADVANCED CPU WORKSTATION
-            </h1>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
-              Harvard 8-Bit
-            </span>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 bg-[#1F2937] border border-[#374151] rounded-xl sm:rounded-2xl px-3.5 sm:px-5 py-2.5 sm:py-3.5 shadow-sm">
+        <div className="flex items-center justify-between sm:justify-start gap-2 sm:gap-3 w-full sm:w-auto">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
+            <button
+              onClick={() => navigateTo('dashboard')}
+              className="flex items-center gap-1 text-xs text-[#9CA3AF] hover:text-[#F9FAFB] font-medium transition-colors cursor-pointer shrink-0"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span className="hidden xs:inline">Dashboard</span>
+            </button>
+            <span className="text-[#4B5563] shrink-0">/</span>
+            <div className="flex items-center gap-1.5 min-w-0">
+              <div className="w-2 h-2 rounded-full bg-[#34D399] animate-pulse shrink-0" />
+              <h1 className="text-xs sm:text-sm font-bold text-[#F9FAFB] tracking-wide truncate">
+                ADVANCED WORKSTATION
+              </h1>
+            </div>
           </div>
-          <TourReplayButton tourId="advanced-simulator" />
+          <div className="flex items-center gap-1.5 shrink-0">
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+              8-Bit
+            </span>
+            <TourReplayButton tourId="advanced-simulator" />
+          </div>
         </div>
 
         {/* Major View Tabs Switcher */}
-        <div className="flex items-center bg-[#18202C] p-1 rounded-xl border border-[#374151] overflow-x-auto max-w-full scrollbar-none" data-tour="advanced-tabs">
+        <div className="flex items-center bg-[#18202C] p-1 rounded-xl border border-[#374151] overflow-x-auto max-w-full scrollbar-none w-full sm:w-auto" data-tour="advanced-tabs">
           {mainTabs.map((tab) => {
             const isActive = mainTab === tab.id;
             return (
               <button
                 key={tab.id}
                 onClick={() => setMainTab(tab.id)}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all shrink-0 whitespace-nowrap cursor-pointer ${
+                className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all shrink-0 whitespace-nowrap cursor-pointer ${
                   isActive
                     ? 'bg-slate-700 text-white font-bold border border-slate-600 shadow-sm'
                     : 'text-[#9CA3AF] hover:text-[#F9FAFB]'
                 }`}
               >
                 {tab.icon}
-                <span>{tab.label}</span>
+                <span className="hidden sm:inline">{tab.label}</span>
+                <span className="sm:hidden">{tab.mobileLabel}</span>
               </button>
             );
           })}

@@ -45,9 +45,9 @@ export const LessonHeader: React.FC<LessonHeaderProps> = ({ module, lesson }) =>
         {/* Mark Completed Button */}
         <button
           onClick={() => toggleLessonCompleted(lesson.id)}
-          className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
+          className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer shrink-0 shadow-sm ${
             completed
-              ? 'bg-emerald-500 text-slate-950 hover:bg-emerald-400 shadow-md shadow-emerald-950/50'
+              ? 'bg-emerald-500 text-slate-950 hover:bg-emerald-400 shadow-emerald-950/50'
               : 'bg-[#1E293B] hover:bg-[#334155] text-slate-200 border border-[#334155]'
           }`}
         >

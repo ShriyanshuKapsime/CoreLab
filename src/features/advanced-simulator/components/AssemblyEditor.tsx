@@ -307,23 +307,23 @@ export const AssemblyEditor: React.FC = () => {
         <div className="px-3.5 py-2.5 bg-[#1B2431] border-b border-[#374151] rounded-t-xl space-y-2">
           {/* Row 1: Title & Main Action Buttons */}
           <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <div className="p-1 rounded bg-[#263342] border border-[#3A4553]">
+            <div className="flex items-center gap-2 min-w-0">
+              <div className="p-1 rounded bg-[#263342] border border-[#3A4553] shrink-0">
                 <Code2 className="w-4 h-4 text-slate-300" />
               </div>
-              <div>
-                <span className="text-xs font-bold text-[#F9FAFB] tracking-wide uppercase">Assembly Editor</span>
-                <span className="ml-2 text-[10px] text-[#9CA3AF]">Harvard ROM</span>
+              <div className="min-w-0 truncate">
+                <span className="text-xs font-bold text-[#F9FAFB] tracking-wide uppercase truncate">Assembly Editor</span>
+                <span className="ml-2 text-[10px] text-[#9CA3AF] hidden sm:inline">Harvard ROM</span>
               </div>
             </div>
 
             {/* Action Buttons */}
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
               {/* Assemble & Load Button */}
               <button
                 onClick={() => assembleCode()}
                 data-tour="assemble-button"
-                className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-lg shadow-sm transition-all cursor-pointer ${
+                className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-bold rounded-lg shadow-sm transition-all cursor-pointer active:scale-95 ${
                   isAssembled && assemblyErrors.length === 0
                     ? 'bg-slate-100 hover:bg-white text-slate-950'
                     : 'bg-amber-600 hover:bg-amber-500 text-white border border-amber-400'
@@ -338,7 +338,7 @@ export const AssemblyEditor: React.FC = () => {
               <button
                 onClick={() => setShowMachineCodeModal(true)}
                 disabled={!isAssembled || parsedInstructions.length === 0}
-                className={`flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg border transition-all cursor-pointer ${
+                className={`flex items-center gap-1.5 p-1.5 sm:px-2.5 sm:py-1.5 text-xs font-medium rounded-lg border transition-all cursor-pointer ${
                   isAssembled && parsedInstructions.length > 0
                     ? 'bg-[#263342] hover:bg-[#324154] text-slate-200 border-[#3A4553]'
                     : 'bg-[#18202C] text-[#6B7280] border-[#2A3441] cursor-not-allowed opacity-50'

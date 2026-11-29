@@ -27,14 +27,14 @@ export const TourReplayButton: React.FC<TourReplayButtonProps> = ({
     <button
       onClick={handleStart}
       disabled={isTourActive}
-      className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded-lg bg-[#18202F] hover:bg-[#222E42] text-slate-300 hover:text-white border border-slate-700/80 transition-colors cursor-pointer shadow-xs ${className} ${
+      className={`inline-flex items-center gap-1.5 p-1.5 sm:px-2.5 sm:py-1 text-xs font-semibold rounded-lg bg-[#18202F] hover:bg-[#222E42] text-slate-300 hover:text-white border border-slate-700/80 transition-colors cursor-pointer shadow-xs shrink-0 ${className} ${
         isTourActive ? 'opacity-50 cursor-not-allowed' : ''
       }`}
       title={`Replay ${label} Walkthrough`}
       aria-label={`Replay ${label} Walkthrough`}
     >
       <HelpCircle className="w-3.5 h-3.5 text-slate-300 shrink-0" />
-      <span className="hidden xs:inline">{label}</span>
+      <span className="hidden sm:inline">{label}</span>
     </button>
   );
 };

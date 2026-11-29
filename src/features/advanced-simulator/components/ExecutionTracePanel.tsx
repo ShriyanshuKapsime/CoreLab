@@ -112,15 +112,15 @@ export const ExecutionTracePanel: React.FC = () => {
 
       {/* Step Execution Trace Table */}
       <div className="bg-[#1F2937] border border-[#374151] rounded-xl overflow-hidden shadow-sm" data-tour="trace-header">
-        <div className="flex items-center justify-between px-3.5 py-2.5 bg-[#1B2431] border-b border-[#374151]">
-          <div className="flex items-center gap-2">
-            <Activity className="w-4 h-4 text-[#34D399]" />
-            <span className="text-xs font-bold text-[#F9FAFB] uppercase tracking-wide">
-              Step-by-Step Execution Trace ({executionTrace.length})
+        <div className="flex items-center justify-between px-3.5 py-2.5 bg-[#1B2431] border-b border-[#374151] gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <Activity className="w-4 h-4 text-[#34D399] shrink-0" />
+            <span className="text-xs font-bold text-[#F9FAFB] uppercase tracking-wide truncate">
+              Execution Trace ({executionTrace.length})
             </span>
             <TourReplayButton tourId="execution-trace" label="Trace Tour" />
           </div>
-          <span className="text-[10px] text-[#9CA3AF]">Recent instruction transitions</span>
+          <span className="text-[10px] text-[#9CA3AF] hidden sm:inline shrink-0">Recent instruction transitions</span>
         </div>
 
         {executionTrace.length === 0 ? (

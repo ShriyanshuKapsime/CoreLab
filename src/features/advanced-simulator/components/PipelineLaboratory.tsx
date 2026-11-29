@@ -239,7 +239,7 @@ export const PipelineLaboratory: React.FC = () => {
           </div>
 
           {/* Controls: Forwarding Toggle & Stepping */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center flex-wrap gap-2 w-full sm:w-auto">
             {/* Forwarding Switch */}
             <button
               onClick={() => {
@@ -247,7 +247,7 @@ export const PipelineLaboratory: React.FC = () => {
                 resetPipeline();
               }}
               data-tour="pipeline-forwarding"
-              className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
+              className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
                 forwardingEnabled
                   ? 'bg-[#064E3B] text-[#34D399] border-emerald-500/50 shadow-sm'
                   : 'bg-rose-950/60 text-rose-300 border-rose-800'
@@ -261,7 +261,7 @@ export const PipelineLaboratory: React.FC = () => {
             {/* Step Clock Cycle */}
             <button
               onClick={stepClockCycle}
-              className="flex items-center gap-1.5 px-3.5 py-1 bg-[#064E3B] hover:bg-emerald-800 text-[#34D399] border border-emerald-500/50 rounded-lg text-xs font-bold shadow-sm transition-colors cursor-pointer"
+              className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3.5 py-1.5 bg-[#064E3B] hover:bg-emerald-800 text-[#34D399] border border-emerald-500/50 rounded-lg text-xs font-bold shadow-sm transition-colors cursor-pointer"
             >
               <Play className="w-3.5 h-3.5 fill-current" />
               <span>Step Clock Pulse</span>
@@ -270,7 +270,7 @@ export const PipelineLaboratory: React.FC = () => {
             {/* Reset */}
             <button
               onClick={() => resetPipeline()}
-              className="p-1.5 text-[#9CA3AF] hover:text-[#F9FAFB] hover:bg-[#263342] rounded-lg border border-[#374151] transition-colors cursor-pointer"
+              className="p-1.5 text-[#9CA3AF] hover:text-[#F9FAFB] hover:bg-[#263342] rounded-lg border border-[#374151] transition-colors cursor-pointer shrink-0"
               title="Reset Pipeline"
             >
               <RotateCcw className="w-3.5 h-3.5" />

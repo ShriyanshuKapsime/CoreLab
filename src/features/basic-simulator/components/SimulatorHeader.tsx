@@ -155,25 +155,27 @@ export const SimulatorHeader: React.FC = () => {
         <div className="flex items-center justify-between sm:justify-start flex-wrap gap-2 w-full lg:w-auto">
           <button
             onClick={() => navigateTo('dashboard')}
-            className="text-xs text-[#9CA3AF] hover:text-[#F9FAFB] flex items-center gap-1 font-semibold transition-colors cursor-pointer"
+            className="text-xs text-[#9CA3AF] hover:text-[#F9FAFB] flex items-center gap-1 font-semibold transition-colors cursor-pointer shrink-0"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span className="hidden xs:inline">Dashboard</span>
           </button>
 
-          <span className="text-[#4B5563]">/</span>
+          <span className="text-[#4B5563] shrink-0">/</span>
 
           {/* Program Selector Button & Menu */}
-          <div className="relative inline-block text-left" data-tour="program-selector">
+          <div className="relative inline-block text-left flex-1 min-w-[130px] max-w-[210px] sm:max-w-none" data-tour="program-selector">
             <button
               onClick={() => setDropdownOpen(!dropdownOpen)}
-              className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 bg-[#263342] hover:bg-[#324050] text-[#F9FAFB] text-xs font-semibold rounded-lg transition-colors border border-[#3A4553] cursor-pointer shadow-xs max-w-[160px] xs:max-w-none truncate"
+              className="w-full inline-flex items-center justify-between gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 bg-[#263342] hover:bg-[#324050] text-[#F9FAFB] text-xs font-semibold rounded-lg transition-colors border border-[#3A4553] cursor-pointer shadow-xs truncate"
             >
-              <span className="text-[#34D399] flex items-center shrink-0">
-                {selectedExperiment && renderProgramIcon(selectedExperiment, "w-3.5 h-3.5")}
-              </span>
-              <span className="truncate">{selectedExperiment?.title || 'Choose a Program'}</span>
-              <ChevronDown className="w-3.5 h-3.5 text-[#9CA3AF] shrink-0" />
+              <div className="flex items-center gap-1.5 min-w-0 truncate">
+                <span className="text-[#34D399] flex items-center shrink-0">
+                  {selectedExperiment && renderProgramIcon(selectedExperiment, "w-3.5 h-3.5")}
+                </span>
+                <span className="truncate">{selectedExperiment?.title || 'Choose a Program'}</span>
+              </div>
+              <ChevronDown className="w-3.5 h-3.5 text-[#9CA3AF] shrink-0 ml-1" />
             </button>
 
             {dropdownOpen && (
@@ -214,14 +216,16 @@ export const SimulatorHeader: React.FC = () => {
             )}
           </div>
 
-          {getStatusBadge()}
-          <TourReplayButton tourId="basic-simulator" />
+          <div className="flex items-center gap-1.5 shrink-0 ml-auto sm:ml-0">
+            {getStatusBadge()}
+            <TourReplayButton tourId="basic-simulator" />
+          </div>
         </div>
 
         {/* Center/Right: Current Instruction + Hardware Telemetry Metrics */}
-        <div className="flex items-center justify-between sm:justify-end flex-wrap gap-2 w-full lg:w-auto">
+        <div className="flex items-center justify-between sm:justify-end flex-wrap gap-2 w-full lg:w-auto pt-1 sm:pt-0 border-t sm:border-t-0 border-[#374151]/40">
           {/* Active Instruction Bar */}
-          <div className="inline-flex items-center gap-1.5 sm:gap-2 bg-[#18202F] px-2.5 sm:px-3 py-1 rounded-lg border border-[#374151] text-xs max-w-[55%] xs:max-w-none truncate">
+          <div className="inline-flex items-center gap-1.5 sm:gap-2 bg-[#18202F] px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-lg border border-[#374151] text-xs flex-1 sm:flex-initial min-w-0 truncate">
             <Code className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" />
             <span className="text-[#9CA3AF] font-medium text-[11px] hidden xs:inline">Inst:</span>
             <span className="font-mono font-bold text-[#F9FAFB] truncate">
@@ -230,7 +234,7 @@ export const SimulatorHeader: React.FC = () => {
           </div>
 
           {/* Metrics Pill */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0 text-xs text-[#D1D5DB] bg-[#111827] px-2.5 sm:px-3 py-1 rounded-lg border border-[#374151]">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0 text-xs text-[#D1D5DB] bg-[#111827] px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-lg border border-[#374151]">
             <div className="flex items-center gap-1">
               <span className="text-[10px] uppercase text-[#6B7280] font-medium">C:</span>
               <span className="font-mono font-bold text-[#F9FAFB] text-xs">{displaySnapshot.cycleCount}</span>

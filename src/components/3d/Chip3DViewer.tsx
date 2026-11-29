@@ -84,9 +84,79 @@ function createStudioEnvironment(renderer: THREE.WebGLRenderer): THREE.Texture {
   return renderTarget.texture;
 }
 
-export const Chip3DViewer: React.FC<Chip3DViewerProps> = ({ 
-  componentId, 
-  chipModel, 
+/**
+ * Generates an ambient occlusion contact drop-shadow texture.
+ * Fades smoothly outward to anchor physical chips to the inspection surface.
+ */
+function createContactShadowTexture(size: number): THREE.CanvasTexture {
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  if (ctx) {
+    const center = size / 2;
+    const grad = ctx.createRadialGradient(center, center, size * 0.08, center, center, size * 0.48);
+    grad.addColorStop(0, 'rgba(0, 0, 0, 0.92)');
+    grad.addColorStop(0.28, 'rgba(0, 0, 0, 0.65)');
+    grad.addColorStop(0.60, 'rgba(0, 0, 0, 0.22)');
+    grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, size, size);
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.needsUpdate = true;
+  return texture;
+}
+
+/**
+ * Generates a clean laser-etched circular reticle for the inspection turntable.
+ */
+function createStageReticleTexture(size: number): THREE.CanvasTexture {
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  if (ctx) {
+    const c = size / 2;
+    // Circular calibration rings
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.16)';
+    ctx.lineWidth = 1.5;
+    [c * 0.35, c * 0.65, c * 0.92].forEach((r) => {
+      ctx.beginPath();
+      ctx.arc(c, c, r, 0, Math.PI * 2);
+      ctx.stroke();
+    });
+
+    // Radial degree tick marks (every 15 degrees)
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.18)';
+    ctx.lineWidth = 1;
+    for (let i = 0; i < 24; i++) {
+      const angle = (i / 24) * Math.PI * 2;
+      const rInner = c * 0.86;
+      const rOuter = c * 0.94;
+      ctx.beginPath();
+      ctx.moveTo(c + Math.cos(angle) * rInner, c + Math.sin(angle) * rInner);
+      ctx.lineTo(c + Math.cos(angle) * rOuter, c + Math.sin(angle) * rOuter);
+      ctx.stroke();
+    }
+
+    // Center alignment crosshairs
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.25)';
+    ctx.beginPath();
+    ctx.moveTo(c - 22, c);
+    ctx.lineTo(c + 22, c);
+    ctx.moveTo(c, c - 22);
+    ctx.lineTo(c, c + 22);
+    ctx.stroke();
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.needsUpdate = true;
+  return texture;
+}
+
+export const Chip3DViewer: React.FC<Chip3DViewerProps> = ({
+  componentId,
+  chipModel,
   isSimActive = false,
   snapshot,
   lastResult = null,
@@ -99,6 +169,20 @@ export const Chip3DViewer: React.FC<Chip3DViewerProps> = ({
   const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
   const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
   const chipGroupRef = useRef<THREE.Group | null>(null);
+
+  // Spherical camera orbit controller state (prevents Gimbal-lock tumbling and floor clipping)
+  const orbitRef = useRef({
+    azimuth: 0.65,
+    elevation: 0.50,
+    distance: 6.2,
+    targetAzimuth: 0.65,
+    targetElevation: 0.50,
+    targetDistance: 6.2,
+    minDistance: 3.2,
+    maxDistance: 13.0,
+    baseDistance: 6.2,
+    targetCenter: new THREE.Vector3(0, 0.35, 0),
+  });
 
   // Drag interaction state (Pointer & Touch for mobile phones & desktop)
   const isDraggingRef = useRef(false);
@@ -113,12 +197,10 @@ export const Chip3DViewer: React.FC<Chip3DViewerProps> = ({
     // 1. Scene setup
     const scene = new THREE.Scene();
     sceneRef.current = scene;
-    scene.background = new THREE.Color(0x111726);
+    scene.background = new THREE.Color(0x0e131f);
 
-    // 2. Camera setup
-    const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
-    camera.position.set(0, 3.4, 5.2);
-    camera.lookAt(0, 0, 0);
+    // 2. Camera setup with realistic perspective
+    const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
     cameraRef.current = camera;
 
     // 3. Renderer setup with PBR Tone Mapping & Exposure
@@ -138,11 +220,10 @@ export const Chip3DViewer: React.FC<Chip3DViewerProps> = ({
     scene.environment = envTexture;
 
     // 5. Studio Multi-Point Lighting Setup
-    // Ambient light: ensures baseline visibility without crushing shadow areas
     const ambientLight = new THREE.AmbientLight(0xffffff, 1.25);
     scene.add(ambientLight);
 
-    // Primary Studio Key Light: neutral daylight on top surfaces, package bevels, and silkscreen
+    // Key Studio Light: neutral daylight on top surfaces, package bevels, and silkscreen
     const keyLight = new THREE.DirectionalLight(0xffffff, 2.5);
     keyLight.position.set(6, 12, 7);
     keyLight.castShadow = true;
@@ -150,17 +231,17 @@ export const Chip3DViewer: React.FC<Chip3DViewerProps> = ({
     keyLight.shadow.mapSize.height = 1024;
     scene.add(keyLight);
 
-    // Secondary Studio Fill Light: soft sky-tinted white fill to illuminate left pins
+    // Fill Light: soft cool fill to illuminate side pins
     const fillLight = new THREE.DirectionalLight(0xe0f2fe, 1.6);
     fillLight.position.set(-6, 7, 5);
     scene.add(fillLight);
 
-    // Studio Rim / Edge Light: vibrant highlight on rear chamfers and pin tips
+    // Rim / Edge Light: creates high-angle specular separation along chamfered edges
     const rimLight = new THREE.DirectionalLight(0x38bdf8, 2.0);
     rimLight.position.set(2, 9, -7);
     scene.add(rimLight);
 
-    // Ground Bounce Light: lifts shadows underneath the chip and pins
+    // Bounce Light: illuminates underneath the chip and pins
     const bounceLight = new THREE.DirectionalLight(0x94a3b8, 0.9);
     bounceLight.position.set(0, -6, 2);
     scene.add(bounceLight);
@@ -169,11 +250,6 @@ export const Chip3DViewer: React.FC<Chip3DViewerProps> = ({
     const pointLight = new THREE.PointLight(isSimActive ? 0x34d399 : 0x38bdf8, 2.5, 12);
     pointLight.position.set(0, 2.5, 2);
     scene.add(pointLight);
-
-    // Ground grid
-    const grid = new THREE.GridHelper(10, 20, 0x374151, 0x1f2937);
-    grid.position.y = -1.2;
-    scene.add(grid);
 
     // 6. Construct Component-Specific 3D Physical Model via Registry
     const chipGroup = new THREE.Group();
@@ -189,7 +265,80 @@ export const Chip3DViewer: React.FC<Chip3DViewerProps> = ({
       currentInstruction
     );
 
-    // Canvas Mouse & Touch Dragging (Works seamlessly on desktop mouse and smartphone touch)
+    // Compute precise bounding box to center the model and align its base
+    chipGroup.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(chipGroup);
+    const size = box.getSize(new THREE.Vector3());
+    const center = box.getCenter(new THREE.Vector3());
+
+    // Center horizontally on X and Z
+    chipGroup.position.x = -center.x;
+    chipGroup.position.z = -center.z;
+    // Align lowest pin/base point so it rests cleanly at y = 0.05 on the plinth surface
+    chipGroup.position.y = -box.min.y + 0.05;
+
+    // Position orbit target at the chip's vertical center
+    const visualCenterY = (size.y / 2) + 0.05;
+    orbitRef.current.targetCenter.set(0, visualCenterY, 0);
+
+    // Calculate optimal camera distance dynamically to prevent ANY top/bottom/side clipping
+    const maxDim = Math.max(size.x, size.y * 1.6, size.z);
+    const aspect = width / height;
+    const fovRad = camera.fov * (Math.PI / 180);
+    const vFitDist = (maxDim / 2) / Math.tan(fovRad / 2);
+    const hFitDist = vFitDist / Math.max(aspect, 0.6);
+    const optimalDistance = Math.max(vFitDist, hFitDist) * 1.55;
+    const finalDistance = Math.max(optimalDistance, 5.8);
+
+    orbitRef.current.baseDistance = finalDistance;
+    orbitRef.current.distance = finalDistance;
+    orbitRef.current.targetDistance = finalDistance;
+    orbitRef.current.minDistance = finalDistance * 0.55;
+    orbitRef.current.maxDistance = finalDistance * 1.85;
+
+    // 7. Inspection Workbench Pedestal (Semi-conductor probe stage plinth)
+    const stageRadius = Math.max(size.x, size.z) * 0.9 + 1.8;
+    const stageGeo = new THREE.CylinderGeometry(stageRadius, stageRadius + 0.15, 0.12, 64);
+    const stageMat = new THREE.MeshStandardMaterial({
+      color: 0x131a27,
+      roughness: 0.35,
+      metalness: 0.55,
+    });
+    const stage = new THREE.Mesh(stageGeo, stageMat);
+    stage.position.y = -0.06; // Plinth surface sits at y = 0
+    stage.receiveShadow = true;
+    scene.add(stage);
+
+    // Laser calibration alignment reticle rings on the stage top surface
+    const stageTexture = createStageReticleTexture(512);
+    const stageRingGeo = new THREE.PlaneGeometry(stageRadius * 1.95, stageRadius * 1.95);
+    const stageRingMat = new THREE.MeshStandardMaterial({
+      map: stageTexture,
+      transparent: true,
+      opacity: 0.85,
+      roughness: 0.4,
+      metalness: 0.3,
+    });
+    const stageRing = new THREE.Mesh(stageRingGeo, stageRingMat);
+    stageRing.rotation.x = -Math.PI / 2;
+    stageRing.position.y = 0.002;
+    scene.add(stageRing);
+
+    // Realistic Contact Ambient Occlusion Drop Shadow directly beneath the chip
+    const shadowGeo = new THREE.PlaneGeometry(Math.max(size.x + 1.2, 3.2), Math.max(size.z + 1.2, 2.4));
+    const shadowTexture = createContactShadowTexture(256);
+    const shadowMat = new THREE.MeshBasicMaterial({
+      map: shadowTexture,
+      transparent: true,
+      opacity: 0.75,
+      depthWrite: false,
+    });
+    const contactShadow = new THREE.Mesh(shadowGeo, shadowMat);
+    contactShadow.rotation.x = -Math.PI / 2;
+    contactShadow.position.y = 0.004;
+    scene.add(contactShadow);
+
+    // 8. Canvas Mouse & Touch Dragging (Spherical orbit: smooth, natural, and never tumbling)
     const domEl = renderer.domElement;
     domEl.style.touchAction = 'none'; // Essential: prevent smartphone page scrolling when touching 3D model
 
@@ -200,14 +349,19 @@ export const Chip3DViewer: React.FC<Chip3DViewerProps> = ({
     };
 
     const handleMove = (clientX: number, clientY: number) => {
-      if (!isDraggingRef.current || !chipGroupRef.current) return;
+      if (!isDraggingRef.current) return;
       const deltaX = clientX - prevMousePos.current.x;
       const deltaY = clientY - prevMousePos.current.y;
 
-      chipGroupRef.current.rotation.y += deltaX * 0.012;
-      chipGroupRef.current.rotation.x = Math.max(
-        -Math.PI / 2.2,
-        Math.min(Math.PI / 2.2, chipGroupRef.current.rotation.x + deltaY * 0.012)
+      // Horizontal drag smoothly rotates azimuth around the vertical world Y axis
+      orbitRef.current.targetAzimuth += deltaX * 0.009;
+
+      // Vertical drag smoothly adjusts elevation pitch
+      // Clamped strictly to [0.12, 1.48] radians (approx 7 deg to 85 deg)
+      // This ensures the camera NEVER drops below the floor plane or inverts upside down!
+      orbitRef.current.targetElevation = Math.max(
+        0.12,
+        Math.min(1.48, orbitRef.current.targetElevation + deltaY * 0.007)
       );
 
       prevMousePos.current = { x: clientX, y: clientY };
@@ -222,7 +376,7 @@ export const Chip3DViewer: React.FC<Chip3DViewerProps> = ({
       handleStart(e.clientX, e.clientY);
       try {
         domEl.setPointerCapture(e.pointerId);
-      } catch (_) {}
+      } catch (_) { }
     };
 
     const onPointerMove = (e: PointerEvent) => {
@@ -233,7 +387,7 @@ export const Chip3DViewer: React.FC<Chip3DViewerProps> = ({
       handleEnd();
       try {
         domEl.releasePointerCapture(e.pointerId);
-      } catch (_) {}
+      } catch (_) { }
     };
 
     // Native Touch Events fallback (guarantees smartphone touch support on iOS Safari & Android)
@@ -254,10 +408,14 @@ export const Chip3DViewer: React.FC<Chip3DViewerProps> = ({
       handleEnd();
     };
 
-    // Mouse Wheel Zoom
+    // Smooth Mouse Wheel Zoom along spherical orbit radius
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
-      camera.position.z = Math.max(2.5, Math.min(9.0, camera.position.z + e.deltaY * 0.005));
+      const zoomDelta = e.deltaY * 0.006;
+      orbitRef.current.targetDistance = Math.max(
+        orbitRef.current.minDistance,
+        Math.min(orbitRef.current.maxDistance, orbitRef.current.targetDistance + zoomDelta)
+      );
     };
 
     domEl.addEventListener('pointerdown', onPointerDown);
@@ -271,14 +429,28 @@ export const Chip3DViewer: React.FC<Chip3DViewerProps> = ({
     domEl.addEventListener('touchcancel', onTouchEnd);
     domEl.addEventListener('wheel', onWheel, { passive: false });
 
-    // Animation Loop
+    // Animation Loop with smooth inertial damping
     let animationFrameId: number;
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate);
 
-      if (autoRotate && chipGroupRef.current && !isDraggingRef.current) {
-        chipGroupRef.current.rotation.y += 0.008;
+      if (autoRotate && !isDraggingRef.current) {
+        orbitRef.current.targetAzimuth += 0.005;
       }
+
+      // Smooth damping interpolation
+      const orbit = orbitRef.current;
+      orbit.azimuth += (orbit.targetAzimuth - orbit.azimuth) * 0.10;
+      orbit.elevation += (orbit.targetElevation - orbit.elevation) * 0.10;
+      orbit.distance += (orbit.targetDistance - orbit.distance) * 0.10;
+
+      // Spherical to Cartesian coordinate transformation
+      const x = orbit.targetCenter.x + orbit.distance * Math.cos(orbit.elevation) * Math.sin(orbit.azimuth);
+      const y = orbit.targetCenter.y + orbit.distance * Math.sin(orbit.elevation);
+      const z = orbit.targetCenter.z + orbit.distance * Math.cos(orbit.elevation) * Math.cos(orbit.azimuth);
+
+      camera.position.set(x, y, z);
+      camera.lookAt(orbit.targetCenter);
 
       renderer.render(scene, camera);
     };
@@ -312,26 +484,33 @@ export const Chip3DViewer: React.FC<Chip3DViewerProps> = ({
 
       window.removeEventListener('resize', handleResize);
       envTexture.dispose();
+      stageTexture.dispose();
+      shadowTexture.dispose();
       renderer.dispose();
     };
   }, [componentId, autoRotate, isSimActive, snapshot, lastResult, currentInstruction]);
 
   const setViewPreset = (preset: 'iso' | 'top' | 'side') => {
-    if (!chipGroupRef.current) return;
     setAutoRotate(false);
     if (preset === 'iso') {
-      chipGroupRef.current.rotation.set(0.4, 0.6, 0);
+      orbitRef.current.targetAzimuth = Math.PI / 4;
+      orbitRef.current.targetElevation = 0.55;
+      orbitRef.current.targetDistance = orbitRef.current.baseDistance;
     } else if (preset === 'top') {
-      chipGroupRef.current.rotation.set(Math.PI / 2, 0, 0);
+      orbitRef.current.targetElevation = 1.48;
+      orbitRef.current.targetDistance = orbitRef.current.baseDistance * 0.95;
     } else if (preset === 'side') {
-      chipGroupRef.current.rotation.set(0, 0, 0);
+      orbitRef.current.targetElevation = 0.16;
+      orbitRef.current.targetDistance = orbitRef.current.baseDistance * 1.05;
     }
   };
 
   const handleZoom = (direction: 'in' | 'out') => {
-    if (!cameraRef.current) return;
     const delta = direction === 'in' ? -0.8 : 0.8;
-    cameraRef.current.position.z = Math.max(2.5, Math.min(9.0, cameraRef.current.position.z + delta));
+    orbitRef.current.targetDistance = Math.max(
+      orbitRef.current.minDistance,
+      Math.min(orbitRef.current.maxDistance, orbitRef.current.targetDistance + delta)
+    );
   };
 
   return (
@@ -343,9 +522,8 @@ export const Chip3DViewer: React.FC<Chip3DViewerProps> = ({
       <div className="absolute top-2.5 right-2.5 flex items-center gap-1 bg-[#1F2937]/90 backdrop-blur p-1 rounded-lg border border-[#374151] shadow-md z-10">
         <button
           onClick={() => setAutoRotate(!autoRotate)}
-          className={`p-1.5 rounded transition-colors cursor-pointer ${
-            autoRotate ? 'bg-[#064E3B] text-[#34D399]' : 'text-[#9CA3AF] hover:text-[#F9FAFB]'
-          }`}
+          className={`p-1.5 rounded transition-colors cursor-pointer ${autoRotate ? 'bg-[#064E3B] text-[#34D399]' : 'text-[#9CA3AF] hover:text-[#F9FAFB]'
+            }`}
           title="Toggle Auto Rotation"
         >
           <RotateCw className="w-3.5 h-3.5" />

@@ -31,39 +31,39 @@ function createSilkscreenTexture(
  * Standard materials palette adhering to Modern Monochrome Tech Elegance
  */
 const MAT_CERAMIC_BLACK = new THREE.MeshStandardMaterial({
-  color: 0x161c26,
-  roughness: 0.5,
-  metalness: 0.3,
+  color: 0x1f2736,
+  roughness: 0.28,
+  metalness: 0.45,
 });
 
 const MAT_CERAMIC_DARK = new THREE.MeshStandardMaterial({
-  color: 0x1b2330,
-  roughness: 0.45,
-  metalness: 0.35,
+  color: 0x243042,
+  roughness: 0.26,
+  metalness: 0.45,
 });
 
 const MAT_CERAMIC_NAVY = new THREE.MeshStandardMaterial({
-  color: 0x0f1c2e,
-  roughness: 0.4,
-  metalness: 0.35,
+  color: 0x1a2b42,
+  roughness: 0.25,
+  metalness: 0.48,
 });
 
 const MAT_PCB_GREEN = new THREE.MeshStandardMaterial({
-  color: 0x064e3b,
-  roughness: 0.35,
-  metalness: 0.25,
+  color: 0x065f46,
+  roughness: 0.28,
+  metalness: 0.35,
 });
 
 const MAT_GOLD_METAL = new THREE.MeshStandardMaterial({
-  color: 0xf59e0b,
-  roughness: 0.2,
-  metalness: 0.9,
+  color: 0xfbbf24,
+  roughness: 0.12,
+  metalness: 0.96,
 });
 
 const MAT_SILVER_PIN = new THREE.MeshStandardMaterial({
-  color: 0xd1d5db,
-  roughness: 0.2,
-  metalness: 0.85,
+  color: 0xf1f5f9,
+  roughness: 0.10,
+  metalness: 0.96,
 });
 
 /**
@@ -130,7 +130,7 @@ function addDipPins(
 function addNotchAndDot(group: THREE.Group, length: number, height: number, width: number) {
   // Pin-1 Notch
   const notchGeo = new THREE.CylinderGeometry(0.16, 0.16, height + 0.02, 16, 1, false, 0, Math.PI);
-  const notchMat = new THREE.MeshStandardMaterial({ color: 0x0d121c, roughness: 0.8 });
+  const notchMat = new THREE.MeshStandardMaterial({ color: 0x111726, roughness: 0.5, metalness: 0.3 });
   const notch = new THREE.Mesh(notchGeo, notchMat);
   notch.rotation.y = Math.PI / 2;
   notch.position.set(-length / 2, 0, 0);
@@ -138,7 +138,7 @@ function addNotchAndDot(group: THREE.Group, length: number, height: number, widt
 
   // Pin-1 Indent Dot
   const dotGeo = new THREE.CylinderGeometry(0.07, 0.07, 0.02, 16);
-  const dotMat = new THREE.MeshStandardMaterial({ color: 0x0d121c, roughness: 0.9 });
+  const dotMat = new THREE.MeshStandardMaterial({ color: 0x111726, roughness: 0.5, metalness: 0.3 });
   const dot = new THREE.Mesh(dotGeo, dotMat);
   dot.position.set(-length / 2 + 0.3, height / 2 + 0.005, width / 2 - 0.25);
   group.add(dot);
@@ -162,7 +162,7 @@ function addBitLeds(
 
     // LED Base Bezel
     const bezelGeo = new THREE.CylinderGeometry(0.06, 0.06, 0.02, 16);
-    const bezelMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.7 });
+    const bezelMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.35, metalness: 0.5 });
     const bezel = new THREE.Mesh(bezelGeo, bezelMat);
     bezel.position.set(x, y, z);
     group.add(bezel);
@@ -334,9 +334,9 @@ export function buildRegistersModel(
     // IC Body
     const icGeo = new THREE.BoxGeometry(2.0, 0.2, 0.36);
     const icMat = new THREE.MeshStandardMaterial({
-      color: isSelected ? 0x223042 : 0x181e28,
-      roughness: 0.4,
-      metalness: 0.3,
+      color: isSelected ? 0x2b3d54 : 0x1e2736,
+      roughness: 0.28,
+      metalness: 0.45,
     });
     const ic = new THREE.Mesh(icGeo, icMat);
     ic.position.set(-0.4, pcbThk / 2 + 0.1, regZ);
@@ -549,13 +549,13 @@ export function buildInstructionRegisterModel(
 
   // Split-Tone Body (Opcode Field = Cyan-tinted, Operand Field = Amber-tinted)
   const leftGeo = new THREE.BoxGeometry(length / 2, height, width);
-  const leftMat = new THREE.MeshStandardMaterial({ color: 0x0c2538, roughness: 0.4 });
+  const leftMat = new THREE.MeshStandardMaterial({ color: 0x14344d, roughness: 0.28, metalness: 0.42 });
   const left = new THREE.Mesh(leftGeo, leftMat);
   left.position.x = -length / 4;
   group.add(left);
 
   const rightGeo = new THREE.BoxGeometry(length / 2, height, width);
-  const rightMat = new THREE.MeshStandardMaterial({ color: 0x1c1926, roughness: 0.4 });
+  const rightMat = new THREE.MeshStandardMaterial({ color: 0x2a2238, roughness: 0.28, metalness: 0.42 });
   const right = new THREE.Mesh(rightGeo, rightMat);
   right.position.x = length / 4;
   group.add(right);
@@ -936,7 +936,7 @@ export function buildBusModel(
   // 3 Tristate Bus Tap Sockets
   for (let i = 0; i < 3; i++) {
     const tapGeo = new THREE.BoxGeometry(0.6, 0.2, 1.6);
-    const tapMat = new THREE.MeshStandardMaterial({ color: 0x1f2937, roughness: 0.7 });
+    const tapMat = new THREE.MeshStandardMaterial({ color: 0x243242, roughness: 0.32, metalness: 0.45 });
     const tap = new THREE.Mesh(tapGeo, tapMat);
     tap.position.set(-1.4 + i * 1.4, busThk / 2 + 0.1, 0);
     group.add(tap);
@@ -968,12 +968,14 @@ export function buildRomModel(
   // Quartz Window with visible Silicon Die & Wire Bonds
   const glassGeo = new THREE.CylinderGeometry(0.45, 0.45, 0.04, 32);
   const glassMat = new THREE.MeshPhysicalMaterial({
-    color: 0x88ccff,
+    color: 0x93c5fd,
     transparent: true,
-    opacity: 0.65,
-    roughness: 0.1,
-    transmission: 0.9,
-    thickness: 0.5,
+    opacity: 0.7,
+    roughness: 0.06,
+    metalness: 0.1,
+    transmission: 0.92,
+    thickness: 0.6,
+    ior: 1.5,
   });
   const glass = new THREE.Mesh(glassGeo, glassMat);
   glass.position.set(0, height / 2 + 0.01, 0);
@@ -982,10 +984,11 @@ export function buildRomModel(
   // Silicon Microchip Die inside window
   const dieGeo = new THREE.BoxGeometry(0.48, 0.02, 0.48);
   const dieMat = new THREE.MeshStandardMaterial({
-    color: 0x4f46e5,
-    metalness: 0.8,
-    roughness: 0.2,
-    emissive: isSimActive ? 0x3730a3 : 0x000000,
+    color: 0x6366f1,
+    metalness: 0.9,
+    roughness: 0.15,
+    emissive: isSimActive ? 0x4f46e5 : 0x000000,
+    emissiveIntensity: isSimActive ? 0.8 : 0.0,
   });
   const die = new THREE.Mesh(dieGeo, dieMat);
   die.position.set(0, height / 2 - 0.04, 0);

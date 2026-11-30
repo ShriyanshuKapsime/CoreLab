@@ -1,5 +1,6 @@
 import React from 'react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
+import { Analytics } from '@vercel/analytics/react';
 import { AppLayout } from './components/layout/AppLayout';
 import { useSimulatorStore } from './store/simulatorStore';
 import { DashboardPage } from './features/dashboard/DashboardPage';
@@ -43,6 +44,7 @@ export const App: React.FC = () => {
         {renderCurrentPage()}
       </AppLayout>
       <SpeedInsights />
+      <Analytics />
     </>
   );
 };

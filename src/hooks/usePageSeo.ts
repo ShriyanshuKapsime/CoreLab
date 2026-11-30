@@ -13,7 +13,7 @@ interface PageSeoConfig {
   canonical: string;
 }
 
-const BASE_URL = 'https://corelab-simulator.vercel.app';
+const BASE_URL = 'https://corelabcpu.vercel.app';
 
 const PAGE_SEO: Record<string, PageSeoConfig> = {
   dashboard: {

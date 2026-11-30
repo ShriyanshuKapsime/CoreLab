@@ -4,7 +4,7 @@ User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://corelab-simulator.vercel.app/sitemap.xml
+Sitemap: https://corelabcpu.vercel.app/sitemap.xml
 
 # Crawl-delay (optional, respected by Bing and Yandex)
 Crawl-delay: 1

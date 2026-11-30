@@ -8,6 +8,7 @@ import { BasicSimulatorPage } from './features/basic-simulator/pages/BasicSimula
 import { LearnPage } from './features/learn/LearnPage';
 import { AdvancedSimulatorPage } from './features/advanced-simulator/pages/AdvancedSimulatorPage';
 import { KnowledgeCheckPage } from './features/knowledge-check/KnowledgeCheckPage';
+import { usePageSeo } from './hooks/usePageSeo';
 
 export const App: React.FC = () => {
   const { currentPage, navigateTo } = useSimulatorStore();
@@ -22,6 +23,9 @@ export const App: React.FC = () => {
   }, [navigateTo]);
 
   const currentPath = currentPage === 'dashboard' ? '/' : `/${currentPage}`;
+
+  // Update document title, meta description, canonical URL, and OG tags per page
+  usePageSeo(currentPage);
 
   React.useEffect(() => {
     const targetSearch = currentPage === 'dashboard' ? '' : `?page=${currentPage}`;

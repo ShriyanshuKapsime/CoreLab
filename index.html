@@ -2,17 +2,224 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Primary SEO Meta Tags -->
+    <title>CoreLab -- Interactive CPU Simulator & Computer Organisation Platform</title>
+    <meta name="description" content="CoreLab is a free interactive 8-bit CPU simulator and computer organisation learning platform. Visualize the fetch-decode-execute cycle, explore Harvard architecture datapath, write assembly programs, inspect 3D chip models, and master processor micro-architecture with guided experiments." />
+    <meta name="keywords" content="CPU simulator, computer organisation, processor simulation, 8-bit CPU, Harvard architecture, fetch decode execute cycle, ALU simulator, assembly language simulator, computer architecture learning, digital logic simulator, RISC pipeline simulator, register transfer level, microprocessor simulator, CoreLab, CPU datapath, instruction cycle simulator, computer science education, interactive CPU, online CPU simulator, processor architecture" />
+    <meta name="author" content="Shriyanshu Kumar Kapsime" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow" />
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://corelab-simulator.vercel.app/" />
+
+    <!-- Favicons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CoreLab — Interactive CPU Simulator & Computer Organisation</title>
-    <meta name="description" content="Interactive 8-bit CPU simulation and computer organisation learning platform. Observe the Fetch-Decode-Execute cycle, registers, ALU operations, and data buses in real time." />
+
+    <!-- Open Graph (Facebook, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CoreLab" />
+    <meta property="og:title" content="CoreLab -- Interactive CPU Simulator & Computer Organisation Platform" />
+    <meta property="og:description" content="Free interactive 8-bit CPU simulator. Visualize fetch-decode-execute cycle, Harvard datapath, ALU operations, pipeline stages, and 3D chip models. Write and debug assembly programs in real time." />
+    <meta property="og:url" content="https://corelab-simulator.vercel.app/" />
+    <meta property="og:image" content="https://corelab-simulator.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="CoreLab CPU Simulator showing an interactive 8-bit Harvard architecture datapath with animated data buses, registers, ALU, and control unit" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CoreLab -- Interactive CPU Simulator & Computer Organisation" />
+    <meta name="twitter:description" content="Free interactive 8-bit CPU simulator. Visualize fetch-decode-execute cycle, Harvard datapath, ALU operations, write assembly, and explore 3D chip models." />
+    <meta name="twitter:image" content="https://corelab-simulator.vercel.app/og-image.png" />
+    <meta name="twitter:image:alt" content="CoreLab CPU Simulator interactive datapath visualization" />
+
+    <!-- Additional SEO Signals -->
+    <meta name="theme-color" content="#0F172A" />
+    <meta name="application-name" content="CoreLab" />
+    <meta name="generator" content="Vite" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <!-- Structured Data: WebSite (enables Google Sitelinks Search Box) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "CoreLab",
+      "alternateName": ["CoreLab CPU Simulator", "CoreLab Computer Organisation", "CoreLab Processor Simulator"],
+      "url": "https://corelab-simulator.vercel.app/",
+      "description": "Interactive 8-bit CPU simulator and computer organisation learning platform with guided experiments, assembly programming, 3D chip models, and pipeline visualization.",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://corelab-simulator.vercel.app/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+
+    <!-- Structured Data: SoftwareApplication -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "CoreLab",
+      "applicationCategory": "EducationalApplication",
+      "applicationSubCategory": "CPU Simulator",
+      "operatingSystem": "Web Browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Free interactive 8-bit CPU simulator and computer organisation learning platform. Features include fetch-decode-execute cycle visualization, Harvard architecture datapath simulation, assembly language editor, 3D WebGL chip models, 5-stage RISC pipeline lab, and knowledge assessment.",
+      "url": "https://corelab-simulator.vercel.app/",
+      "screenshot": "https://corelab-simulator.vercel.app/og-image.png",
+      "featureList": [
+        "Interactive 8-bit Harvard CPU datapath with animated data buses",
+        "Step-by-step T-state micro-operation execution",
+        "Assembly language editor with real-time two-pass assembler",
+        "15 interactive 3D WebGL chip component models",
+        "5-stage RISC pipeline simulator with hazard detection",
+        "57 structured lessons across 6 learning modules",
+        "Knowledge assessment with 36 technical challenges",
+        "Register, ALU flag, and RAM state inspection",
+        "Breakpoint debugging and variable clock speed control",
+        "Execution trace and architecture statistics"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Shriyanshu Kumar Kapsime",
+        "url": "https://github.com/ShriyanshuKapsime"
+      }
+    }
+    </script>
+
+    <!-- Structured Data: EducationalOrganization / Course -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Course",
+      "name": "Computer Organisation and Architecture",
+      "description": "Comprehensive interactive course covering digital logic, number systems, instruction formats, memory hierarchy, CPU datapath, and 5-stage RISC pipelining. Includes 57 lessons across 6 modules with interactive circuit demos, 3D hardware models, and hands-on CPU simulation.",
+      "provider": {
+        "@type": "Organization",
+        "name": "CoreLab",
+        "url": "https://corelab-simulator.vercel.app/"
+      },
+      "educationalLevel": "Undergraduate",
+      "about": [
+        "Computer Organisation",
+        "CPU Architecture",
+        "Digital Logic",
+        "Assembly Language",
+        "RISC Pipeline",
+        "Memory Hierarchy",
+        "Processor Simulation"
+      ],
+      "isAccessibleForFree": true,
+      "inLanguage": "en",
+      "url": "https://corelab-simulator.vercel.app/?page=learn",
+      "numberOfCredits": 0,
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "online",
+        "courseWorkload": "Self-paced"
+      }
+    }
+    </script>
+
+    <!-- Structured Data: FAQPage (helps appear in People Also Ask) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is CoreLab?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CoreLab is a free interactive 8-bit CPU simulator and computer organisation learning platform. It lets you visualize the fetch-decode-execute cycle, explore Harvard architecture datapath with animated data buses, write and debug assembly programs, inspect 15 interactive 3D chip models, simulate a 5-stage RISC pipeline, and test your knowledge with 36 technical challenges."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the CPU simulator work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CoreLab simulates an 8-bit Harvard architecture CPU with separate instruction and data memory. You can step through each T-state micro-operation (T0 through T4) and watch the Program Counter, Instruction Register, ALU, accumulator, general-purpose registers, and data buses update in real time. The basic simulator offers guided experiments, while the advanced workstation lets you write freeform assembly programs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What topics does the computer organisation course cover?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The curriculum includes 6 modules with 57 lessons covering: computer fundamentals, number systems and binary arithmetic, instruction set architecture, CPU datapath and control unit design, memory hierarchy and cache organization, and 5-stage RISC pipelining with hazard detection and forwarding."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is CoreLab free to use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, CoreLab is completely free and runs entirely in your web browser. No installation, sign-up, or downloads required. All simulators, 3D models, lessons, and assessments are accessible without any cost."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I write and run assembly language programs in CoreLab?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The Advanced Workstation includes a full assembly language editor with syntax highlighting, a real-time two-pass assembler with bytecode generation, breakpoint debugging, variable clock speed control, and a 256-byte hex editor for direct memory inspection. Supported instructions include MOV, LOAD, STORE, ADD, SUB, AND, OR, XOR, NOT, JMP, JZ, JNZ, INC, DEC, and HALT."
+          }
+        }
+      ]
+    }
+    </script>
+
     <!-- Google Fonts: Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   </head>
   <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900">
+    <!-- SEO: Noscript fallback content for crawlers that do not execute JavaScript -->
+    <noscript>
+      <div style="max-width:800px;margin:40px auto;padding:20px;font-family:Inter,sans-serif;color:#334155;">
+        <h1>CoreLab -- Interactive CPU Simulator & Computer Organisation Platform</h1>
+        <p>CoreLab is a free interactive 8-bit CPU simulator and computer organisation learning platform built for students, educators, and enthusiasts studying processor micro-architecture.</p>
+
+        <h2>Platform Features</h2>
+        <ul>
+          <li><strong>Basic CPU Simulator</strong> -- Step-by-step T-state micro-operation execution on an 8-bit Harvard architecture CPU with animated datapath and bus transfers.</li>
+          <li><strong>Advanced CPU Workstation</strong> -- Freeform assembly language editor with real-time two-pass assembler, breakpoint debugging, and 256-byte RAM hex editor.</li>
+          <li><strong>Learn Hub</strong> -- 57 structured lessons across 6 modules covering digital logic, number systems, instruction formats, memory hierarchy, and RISC pipelining.</li>
+          <li><strong>3D Component Explorer</strong> -- 15 interactive WebGL chip models including ALU, Control Unit, registers, RAM, ROM, buses, and Program Counter.</li>
+          <li><strong>5-Stage Pipeline Lab</strong> -- Visualize instruction fetch, decode, execute, memory access, and write-back stages with hazard detection and forwarding.</li>
+          <li><strong>Knowledge Check</strong> -- 36 technical assessment challenges including MCQs, assembly output prediction, and register transfer level tracing.</li>
+        </ul>
+
+        <h2>CPU Architecture Specifications</h2>
+        <ul>
+          <li>Architecture: 8-Bit Harvard (separate instruction and data memory)</li>
+          <li>Memory: 256 bytes each for Program ROM and Data RAM</li>
+          <li>Registers: Program Counter, Instruction Register, Accumulator, R0-R3, MAR, MDR</li>
+          <li>ALU Operations: ADD, SUB, AND, OR, XOR, NOT, INC, DEC with Zero, Carry, Negative, Overflow flags</li>
+          <li>Instruction Set: MOV, LOAD, STORE, ADD, SUB, AND, OR, XOR, NOT, JMP, JZ, JNZ, INC, DEC, HALT</li>
+        </ul>
+
+        <h2>Topics Covered</h2>
+        <p>Computer Fundamentals, Number Systems and Binary Arithmetic, Instruction Set Architecture, CPU Datapath and Control Unit Design, Memory Hierarchy and Cache Organization, 5-Stage RISC Pipelining with Hazard Detection.</p>
+
+        <p>CoreLab requires JavaScript to run the interactive simulator. Please enable JavaScript in your browser to use the platform.</p>
+      </div>
+    </noscript>
+
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

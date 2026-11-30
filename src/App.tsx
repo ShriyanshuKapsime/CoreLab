@@ -21,6 +21,17 @@ export const App: React.FC = () => {
     (window as any).navigateTo = navigateTo;
   }, [navigateTo]);
 
+  const currentPath = currentPage === 'dashboard' ? '/' : `/${currentPage}`;
+
+  React.useEffect(() => {
+    const targetSearch = currentPage === 'dashboard' ? '' : `?page=${currentPage}`;
+    const currentSearch = window.location.search;
+    if (currentSearch !== targetSearch && !(currentPage === 'dashboard' && currentSearch === '')) {
+      const newUrl = targetSearch ? `${window.location.pathname}${targetSearch}` : window.location.pathname;
+      window.history.replaceState({ page: currentPage }, '', newUrl);
+    }
+  }, [currentPage]);
+
   const renderCurrentPage = () => {
     switch (currentPage) {
       case 'dashboard':
@@ -43,8 +54,8 @@ export const App: React.FC = () => {
       <AppLayout>
         {renderCurrentPage()}
       </AppLayout>
-      <SpeedInsights />
-      <Analytics />
+      <SpeedInsights route={currentPath} />
+      <Analytics route={currentPath} path={currentPath} />
     </>
   );
 };
